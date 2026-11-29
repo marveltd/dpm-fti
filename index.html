@@ -173,6 +173,25 @@
   .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(100px);background:var(--ungu-gelap);color:#fff;padding:12px 22px;border-radius:999px;transition:.3s;z-index:200;font-size:.9rem}
   .toast.tampil{transform:translateX(-50%) translateY(0)}
 
+  /* KENALAN YUK */
+  #kenalan{background:linear-gradient(180deg,#fff 0%,var(--ungu-pucat) 100%)}
+  .judul-sub{color:var(--abu);margin-top:14px;font-size:.95rem}
+  .kenal-grup{margin-bottom:40px}
+  .kenal-pic{font-size:.85rem;color:var(--abu);margin:-6px 0 16px}
+  .kenal-pic button{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--ungu);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .kenal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
+  .kenal{background:#fff;border:0;padding:0;border-radius:18px;overflow:hidden;box-shadow:var(--bayangan);cursor:pointer;font-family:inherit;color:inherit;text-align:center;transition:transform .25s, box-shadow .25s}
+  .kenal:hover,.kenal:focus-visible{transform:translateY(-6px);box-shadow:0 16px 36px rgba(102,35,130,.28);outline:none}
+  .kenal:focus-visible{box-shadow:0 0 0 3px var(--emas),0 16px 36px rgba(102,35,130,.28)}
+  .kenal-foto{aspect-ratio:3/4;background:linear-gradient(135deg,var(--ungu),var(--ungu-muda));display:grid;place-items:center;overflow:hidden;position:relative}
+  .kenal-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;transition:transform .4s}
+  .kenal:hover .kenal-foto img{transform:scale(1.05)}
+  .kenal-foto span{font-size:2.6rem;font-weight:800;color:#fff}
+  .kenal-info{padding:12px 10px 14px;border-top:4px solid var(--ungu)}
+  .kenal-info b{display:block;font-size:.92rem;line-height:1.3;color:var(--ungu-gelap)}
+  .kenal-info span{display:inline-block;margin-top:6px;font-size:.72rem;font-weight:600;background:var(--ungu-pucat);color:var(--ungu);padding:3px 10px;border-radius:999px}
+  @media (max-width:520px){ .kenal-grid{grid-template-columns:repeat(2,1fr);gap:12px} .kenal-info b{font-size:.84rem} }
+
   /* KARTU NAMA BISA DIKLIK */
   button.orang,button.baris-orang{font-family:inherit;font-size:inherit;line-height:inherit;color:inherit;cursor:pointer;text-align:center}
   button.baris-orang{width:100%;border:0;text-align:left}
@@ -286,6 +305,7 @@
       <li><a href="#beranda" class="aktif">Beranda</a></li>
       <li><a href="#tentang">Tentang</a></li>
       <li><a href="#struktur">Struktur</a></li>
+      <li><a href="#kenalan">Kenalan Yuk</a></li>
       <li><a href="#proker">Program Kerja</a></li>
       <li><a href="#aspirasi">Aspirasi</a></li>
     </ul>
@@ -344,6 +364,15 @@
     </div>
 
     <div class="komisi-grid" id="komisiGrid"></div>
+  </div>
+</section>
+
+<section id="kenalan">
+  <div class="wrap">
+    <div class="judul"><small>Pengurus DPM FTI 2026/2027</small><h2>Kenalan Yuk! 👋</h2><div class="garis"></div>
+      <p class="judul-sub">Ini wajah-wajah di balik DPM FTI. Klik fotonya untuk melihat biodata lengkap.</p></div>
+    <div class="tab-bar" id="kenalanTab" role="tablist" aria-label="Filter pengurus"></div>
+    <div id="kenalanGrid"></div>
   </div>
 </section>
 
@@ -585,7 +614,32 @@ function bukaBiodata(nama){
   $("bioTutup").focus();
 }
 const tutupBiodata = () => $("bio").classList.remove("buka");
-$("struktur").addEventListener("click", e => { const b = e.target.closest("[data-nama]"); if (b) bukaBiodata(b.dataset.nama); });
+["struktur","kenalan"].forEach(id => $(id).addEventListener("click", e => { const b = e.target.closest("[data-nama]"); if (b) bukaBiodata(b.dataset.nama); }));
+
+/* ================= KENALAN YUK ================= */
+let filterKenalan = "semua";
+function renderKenalan(){
+  const opsi = [["semua","Semua"], ["bph","BPHI"], ...KOMISI.map(k => [k.kode, `Komisi ${k.no}`])];
+  $("kenalanTab").innerHTML = opsi.map(([k,l]) => `<button type="button" role="tab" class="tab ${k===filterKenalan?'aktif':''}" aria-selected="${k===filterKenalan}" data-filter="${k}">${l}</button>`).join("");
+  const kartu = o => `
+    <button type="button" class="kenal" data-nama="${esc(o.nama)}" aria-label="Lihat biodata ${esc(o.nama)}">
+      <div class="kenal-foto">${amanURL(o.foto) ? `<img src="${esc(amanURL(o.foto))}" alt="Foto ${esc(o.nama)}" loading="lazy">` : `<span>${esc(inisial(o.nama))}</span>`}</div>
+      <div class="kenal-info"><b>${esc(o.nama)}</b><span>${esc(o.jabatan)}</span></div>
+    </button>`;
+  $("kenalanGrid").innerHTML = GRUP.filter(g => filterKenalan === "semua" || g.kode === filterKenalan).map(g => {
+    const semua = anggotaGrup(g.kode);
+    const tim = g.kode === "bph" ? semua : semua.filter(a => !/^PIC/i.test(a.jabatan));
+    const pic = g.kode === "bph" ? [] : semua.filter(a => /^PIC/i.test(a.jabatan));
+    const judul = g.kode === "bph" ? "Badan Pengurus Harian Inti" : g.label;
+    return `
+      <div class="kenal-grup">
+        <h3 class="semester">${esc(judul)}</h3>
+        ${pic.length ? `<p class="kenal-pic">PIC Komisi: ${pic.map(a => `<button type="button" data-nama="${esc(a.nama)}">${esc(a.nama)}</button>`).join(" & ")}</p>` : ""}
+        <div class="kenal-grid">${tim.map(kartu).join("") || `<div class="kosong">Belum ada pengurus.</div>`}</div>
+      </div>`;
+  }).join("");
+}
+$("kenalanTab").addEventListener("click", e => { const b = e.target.closest("[data-filter]"); if (b){ filterKenalan = b.dataset.filter; renderKenalan(); } });
 $("bioTutup").onclick = tutupBiodata;
 $("bio").onclick = e => { if (e.target.id === "bio") tutupBiodata(); };
 document.addEventListener("keydown", e => { if (e.key === "Escape"){ tutupBiodata(); $("modal").classList.remove("buka"); } });
@@ -658,7 +712,7 @@ function renderAspirasiInfo(){
   $("statusDb").textContent = tersambung ? "🟢 Tersambung ke database" : "⚪ Database belum tersambung — aspirasi belum dapat dikirim";
 }
 
-function renderSemua(){ renderStruktur(); renderProker(); renderAspirasiInfo(); }
+function renderSemua(){ renderStruktur(); renderKenalan(); renderProker(); renderAspirasiInfo(); }
 
 /* ================= KIRIM ASPIRASI ================= */
 $("aTujuan").innerHTML = `<option>BPH Inti</option>` + KOMISI.map(k=>`<option>Komisi ${k.no} - ${esc(k.nama)}</option>`).join("");
@@ -839,7 +893,7 @@ $("modal").onclick = e => { if (e.target.id === "modal") $("modal").classList.re
 /* ================= UI LAIN ================= */
 $("burger").onclick = () => $("menu").classList.toggle("buka");
 document.querySelectorAll(".menu a").forEach(a => a.onclick = () => $("menu").classList.remove("buka"));
-const sections = ["beranda","tentang","struktur","proker","aspirasi"];
+const sections = ["beranda","tentang","struktur","kenalan","proker","aspirasi"];
 window.addEventListener("scroll", () => {
   let cur = "beranda";
   sections.forEach(id => { const el=$(id); if (el && el.getBoundingClientRect().top < 120) cur = id; });
