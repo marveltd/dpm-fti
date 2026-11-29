@@ -351,8 +351,8 @@
    - anon public key  → SUPABASE_ANON_KEY
    Anon key memang aman ditaruh di web: data dilindungi Row Level Security
    (lihat supabase/setup.sql). JANGAN pernah menaruh "service_role" key di sini. */
-const SUPABASE_URL = "";
-const SUPABASE_ANON_KEY = "";
+const SUPABASE_URL = "https://bjkqfzhuhfvrabmsnwdv.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJqa3Fmemh1aGZ2cmFibXNud2R2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MjI5MjMsImV4cCI6MjExMTQ5ODkyM30.6auQIVTWoLj0T8SI1FzpCRN-S9p4FW0pwBSReiGy2UI";
 
 const db = (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase)
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;

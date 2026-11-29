@@ -52,6 +52,14 @@ $$;
 grant execute on function public.jumlah_aspirasi() to anon, authenticated;
 grant execute on function public.is_admin() to anon, authenticated;
 
+-- ---------- IZIN AKSES API ----------
+-- (Baris-baris yang benar-benar boleh diakses tetap dibatasi oleh RLS di bawah)
+grant usage on schema public to anon, authenticated;
+grant select on public.pengurus, public.proker to anon, authenticated;
+grant insert on public.aspirasi to anon, authenticated;
+grant select, insert, update, delete on public.pengurus, public.proker, public.aspirasi to authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+
 -- ---------- KEAMANAN (Row Level Security) ----------
 alter table public.pengurus enable row level security;
 alter table public.proker   enable row level security;
