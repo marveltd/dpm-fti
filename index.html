@@ -163,6 +163,20 @@
   .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(100px);background:var(--ungu-gelap);color:#fff;padding:12px 22px;border-radius:999px;transition:.3s;z-index:200;font-size:.9rem}
   .toast.tampil{transform:translateX(-50%) translateY(0)}
 
+  /* KONTEN PDF 2026/2027 */
+  .pengertian{font-size:.9rem;color:#4a4152;margin-bottom:16px}
+  .pic{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .pic span{background:var(--ungu);color:#fff;font-size:.8rem;font-weight:600;padding:5px 12px;border-radius:999px}
+  .semester{color:var(--ungu-gelap);font-size:1.25rem;margin:10px 0 16px;display:flex;align-items:center;gap:12px}
+  .semester::after{content:"";flex:1;height:2px;background:#e6d9ee}
+  #prokerGrid .proker-grid{margin-bottom:34px}
+  .panitia{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.82rem;margin-top:10px}
+  .panitia dt{color:var(--abu)}
+  .panitia dd{font-weight:600;color:var(--teks)}
+  .tgl{margin-top:12px;display:inline-block;background:var(--ungu-pucat);color:var(--ungu);font-size:.78rem;font-weight:600;padding:4px 12px;border-radius:999px}
+  .proker-detail{grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+  .proker-detail input,.proker-detail select{padding:7px 9px;font-size:.8rem}
+
   /* ASPIRASI INFO */
   .asp-angka{background:var(--ungu-pucat);border-radius:14px;padding:18px;margin:18px 0;display:flex;align-items:baseline;gap:10px}
   .asp-angka b{font-size:2.2rem;color:var(--ungu);font-weight:800}
@@ -229,7 +243,7 @@
 
 <header class="hero" id="beranda">
   <div class="wrap">
-    <span class="badge">Dewan Perwakilan Mahasiswa</span>
+    <span class="badge">Dewan Perwakilan Mahasiswa · Periode 2026/2027</span>
     <h1>DPM <span>FTI</span><br>Fakultas Teknologi Informasi</h1>
     <p>Lembaga legislatif mahasiswa yang menampung, memperjuangkan aspirasi, serta mengawasi jalannya organisasi kemahasiswaan di lingkungan Fakultas Teknologi Informasi.</p>
     <a href="#struktur" class="btn btn-emas">Lihat Struktur</a>
@@ -285,7 +299,7 @@
 <section id="proker">
   <div class="wrap">
     <div class="judul"><small>Agenda</small><h2>Program Kerja</h2><div class="garis"></div></div>
-    <div class="proker-grid" id="prokerGrid"></div>
+    <div id="prokerGrid"></div>
   </div>
 </section>
 
@@ -358,41 +372,85 @@ const db = (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase)
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
 /* ================= DATA TETAP ================= */
+/* Sumber: "DPM FTI 2026/2027" */
 const KOMISI = [
-  { no:1, kode:"k1", nama:"Advocation & Legislation", sub:"Advokasi & Legislasi",
-    tugas:["Menampung & mengadvokasi aspirasi mahasiswa","Menyusun dan merevisi AD/ART serta peraturan organisasi","Mengkaji kebijakan fakultas yang berdampak pada mahasiswa"] },
-  { no:2, kode:"k2", nama:"Controlling & Budgeting", sub:"Pengawasan & Anggaran",
-    tugas:["Mengawasi kinerja dan program kerja lembaga eksekutif","Memeriksa laporan pertanggungjawaban (LPJ)","Mengontrol transparansi penggunaan anggaran"] },
-  { no:3, kode:"k3", nama:"Public Relation", sub:"Hubungan Masyarakat",
-    tugas:["Mengelola media sosial dan publikasi DPM","Menjalin relasi dengan lembaga internal & eksternal","Menyebarluaskan informasi dan hasil sidang"] },
-  { no:4, kode:"k4", nama:"Development & Administration", sub:"Pengembangan & Administrasi",
-    tugas:["Mengelola surat-menyurat dan arsip organisasi","Mengembangkan kapasitas & kaderisasi anggota","Menyusun SOP dan tertib administrasi"] }
+  { no:1, kode:"k1", nama:"Advocation and Legislation", sub:"Legislasi · Advokasi · Aspirasi",
+    pengertian:"Komisi yang memegang dan menjalankan 3 dari 5 fungsi DPM, yaitu Legislasi, Advokasi, dan Aspirasi.",
+    program:[
+      "Ruang Aspirasi Mahasiswa (RAM), laporan bulanan hasil RAM melalui medsos, melanjutkan dan mengembangkan TETAMA",
+      "Lost and Found (perbarui sistem)",
+      "Pembahasan dan pembaruan AD/ART (diutamakan sebelum RAKERMA)",
+      "Draft Internal (diselesaikan periode ini, perubahan disesuaikan dengan periode ini)",
+      "Konten legislatif kolaborasi dengan DPM Untar"
+    ] },
+  { no:2, kode:"k2", nama:"Controlling and Budgeting", sub:"Budgeting · Controlling",
+    pengertian:"Komisi yang memegang dan menjalankan 2 dari 5 fungsi DPM, yaitu Budgeting dan Controlling. Berkewajiban mengawasi dan mempertanyakan seluruh kegiatan dan juga anggaran yang dipakai yang dijalankan oleh Badan Eksekutif dan perluasannya (UKMF).",
+    program:[
+      "Membuat acuan Proposal dan LPJ untuk seluruh lembaga",
+      "Mengadakan sosialisasi pembuatan Proposal dan LPJ (wajib dilakukan di awal periode)",
+      "Memperbarui acuan apabila ada pembaruan terbaru dari LEMAWA",
+      "Memeriksa keseluruhan Proposal dan LPJ dari setiap proker di lingkup FTI",
+      "Menjadwalkan dan melakukan Rapat Dengar Pendapat (RDP) dan controlling",
+      "Workshop Komisi 2 untuk seluruh anggota muda DPM FTI"
+    ] },
+  { no:3, kode:"k3", nama:"Public Relation", sub:"Hubungan Eksternal · Informasi",
+    pengertian:"Menjalankan dan mengembangkan hubungan DPM FTI dengan pihak eksternal. Menjadi penghubung dan penyalur informasi, baik dari eksternal ke DPM FTI, maupun dari DPM FTI ke mahasiswa.",
+    program:[
+      "Memegang seluruh media sosial DPM FTI",
+      "Mengatur feeds Instagram dan menentukan tema untuk 1 periode",
+      "Menentukan hari raya untuk di-post dalam feeds",
+      "Membuat konten video 1 bulan sekali",
+      "Mengatur MoU dan Media Partner dengan eksternal",
+      "Menyebarkan dan menyalurkan informasi dari fakultas melalui semua media yang DPM FTI miliki",
+      "Menjadi MC saat kunjungan"
+    ] },
+  { no:4, kode:"k4", nama:"Development and Administration", sub:"Inventaris · Kesekretariatan",
+    pengertian:"Komisi yang bertanggung jawab atas seluruh inventaris dan kesekretariatan DPM FTI. Secara berkala mengadakan bonding dan/atau pelatihan untuk internal DPM FTI. Menjadwalkan kunjungan ke fakultas lain di lingkup Untar.",
+    program:[
+      "Mengadakan bonding untuk DPM FTI sendiri (termasuk Welcoming Party untuk angmud dan Farewell Party)",
+      "Mengatur jadwal kunjungan ke DPM fakultas lain",
+      "Menerima dan menyimpan surat-surat yang masuk ke DPM FTI",
+      "Menyimpan Proposal dan LPJ proker 1 periode dalam sebuah folder",
+      "Mengatur jadwal piket harian dan menjadi PIC setiap harinya",
+      "Bertanggung jawab atas pembelian barang-barang penunjang sekretariat",
+      "Penanggung jawab atas peminjaman barang (HT, dll.)"
+    ] }
 ];
 const GRUP = [{kode:"bph", label:"BPH Inti"}, ...KOMISI.map(k => ({kode:k.kode, label:`Komisi ${k.no} — ${k.nama}`}))];
 
 /* Data bawaan: tampil bila database belum tersambung / gagal dimuat */
+const P = (grup, urutan, jabatan, nama) => ({grup, urutan, jabatan, nama, nim:""});
 const DEFAULT_PENGURUS = [
-  {grup:"bph",urutan:1,jabatan:"Ketua Umum",nama:"Cathrine Sandrina",nim:""},
-  {grup:"bph",urutan:2,jabatan:"Wakil Ketua Eksternal",nama:"Jonathan Sanjaya",nim:""},
-  {grup:"bph",urutan:3,jabatan:"Wakil Ketua Internal",nama:"Delvyn Putra",nim:""},
-  {grup:"bph",urutan:4,jabatan:"Sekretaris Umum",nama:"Davina Laura Liawan",nim:""},
-  {grup:"bph",urutan:5,jabatan:"Bendahara Umum",nama:"Nicholas Henry Yudhistira",nim:""},
-  ...KOMISI.flatMap(k => [
-    {grup:k.kode,urutan:1,jabatan:`Ketua Komisi ${k.no}`,nama:"Nama Ketua Komisi",nim:""},
-    {grup:k.kode,urutan:2,jabatan:"Anggota",nama:"Nama Anggota",nim:""}
-  ])
+  P("bph",1,"Ketua Umum","Cathrine Sandrina"),
+  P("bph",2,"Wakil Internal","Delvyn Putra"),
+  P("bph",3,"Wakil Eksternal","Jonathan Sanjaya"),
+  P("bph",4,"Sekretaris Umum","Davina Laura Liawan"),
+  P("bph",5,"Bendahara Umum","Nicholas Henry Yudhistira"),
+  P("k1",1,"PIC Komisi","Jonathan Sanjaya"), P("k1",2,"PIC Komisi","Delvyn Putra"),
+  P("k1",3,"Koordinator","Yael Rehuellah"), P("k1",4,"Wakil Koordinator","Alexander Febrian Situmorang"),
+  P("k1",5,"Anggota","Rio Jovano Abner"), P("k1",6,"Anggota","Marvel Timothy Djajadi"), P("k1",7,"Anggota","Filbert Ferdinand"),
+  P("k2",1,"PIC Komisi","Davina Laura Liawan"), P("k2",2,"PIC Komisi","Delvyn Putra"),
+  P("k2",3,"Koordinator","Kania Saraswati Sumantri"), P("k2",4,"Wakil Koordinator","Paulus Kassapa S.S."),
+  P("k2",5,"Anggota","Elysia Nyoman"), P("k2",6,"Anggota","Richard Harris Yuwono"), P("k2",7,"Anggota","Nadira Meisa Putri"),
+  P("k3",1,"PIC Komisi","Nicholas Henry Yudhistira"), P("k3",2,"PIC Komisi","Cathrine Sandrina"),
+  P("k3",3,"Koordinator","Nicholas Rangga"), P("k3",4,"Wakil Koordinator","Gisella Aureliu"),
+  P("k3",5,"Anggota","Muhammad Kurnia Saputra"), P("k3",6,"Anggota","Jessica Jeslyn Sutanto"), P("k3",7,"Anggota","Olivia Anastasha Setiawan"),
+  P("k4",1,"PIC Komisi","Cathrine Sandrina"), P("k4",2,"PIC Komisi","Nicholas Henry Yudhistira"),
+  P("k4",3,"Koordinator","Josephine Asnat"), P("k4",4,"Wakil Koordinator","Windriew Aeron Siaury"),
+  P("k4",5,"Anggota","Sherly Tamara"), P("k4",6,"Anggota","Lysander Jansen"), P("k4",7,"Anggota","Salvator Chrisento Salim")
 ];
 const DEFAULT_PROKER = [
-  {urutan:1, judul:"Rapat Kerja Mahasiswa", singkat:"RAKERMA", deskripsi:"Penyusunan dan pengesahan rencana program kerja lembaga kemahasiswaan FTI selama satu periode."},
-  {urutan:2, judul:"FTI Open House", singkat:"FTI OH", deskripsi:"Pengenalan lembaga dan organisasi kemahasiswaan FTI kepada mahasiswa."},
-  {urutan:3, judul:"Forum Komunikasi dan Aspirasi Mahasiswa", singkat:"FORKAM", deskripsi:"Forum terbuka untuk menampung aspirasi, kritik, dan saran mahasiswa FTI."},
-  {urutan:4, judul:"Legislative Training", singkat:"LT", deskripsi:"Pelatihan dasar kelegislatifan: persidangan, penyusunan produk hukum, dan pengawasan."},
-  {urutan:5, judul:"Proker Angmud (Bakti Sosial)", singkat:"Bakti Sosial", deskripsi:"Kegiatan bakti sosial yang diselenggarakan oleh anggota muda DPM FTI."},
-  {urutan:6, judul:"Forum Komunikasi dan Aspirasi Mahasiswa Genap", singkat:"FORKAM GENAP", deskripsi:"Forum aspirasi mahasiswa lanjutan pada semester genap."},
-  {urutan:7, judul:"ADHOC", singkat:"ADHOC", deskripsi:"Pembentukan panitia/tim ad hoc untuk menangani agenda khusus DPM FTI."},
-  {urutan:8, judul:"Studi Banding", singkat:"STUDI BANDING", deskripsi:"Kunjungan dan bertukar wawasan dengan DPM fakultas atau universitas lain."},
-  {urutan:9, judul:"Forum Lembaga Mahasiswa", singkat:"FORLEMA", deskripsi:"Forum koordinasi dan komunikasi antar lembaga kemahasiswaan."}
+  {urutan:1, semester:"Ganjil", judul:"Rapat Kerja Mahasiswa", singkat:"RAKERMA", ketua:"Delvyn", wakil:"Alexander", sekretaris:"Gisella", bendahara:"Sherly", spv:"Cathrine", tanggal:"16 – 18 September", deskripsi:""},
+  {urutan:2, semester:"Ganjil", judul:"FTI Open House", singkat:"FTI OH", ketua:"Josephine", wakil:"Filbert", sekretaris:"", bendahara:"", spv:"Nicholas", tanggal:"Setelah UTS (13+ Oktober)", deskripsi:""},
+  {urutan:3, semester:"Ganjil", judul:"Forum Komunikasi dan Aspirasi Mahasiswa Ganjil", singkat:"FORKAM GANJIL", ketua:"Rangga", wakil:"Elysia", sekretaris:"", bendahara:"", spv:"Jonathan", tanggal:"23 – 27 November", deskripsi:""},
+  {urutan:4, semester:"Ganjil", judul:"Legislative Training", singkat:"LT", ketua:"Marvel", wakil:"Yael", sekretaris:"", bendahara:"", spv:"Delvyn & Cathrine", tanggal:"Setelah UAS (13 – 20 Desember)", deskripsi:""},
+  {urutan:5, semester:"Genap", judul:"Proker Angmud (Bakti Sosial)", singkat:"PROKER ANGMUD", ketua:"", wakil:"", sekretaris:"", bendahara:"", spv:"Davina", tanggal:"", deskripsi:""},
+  {urutan:6, semester:"Genap", judul:"Forum Komunikasi dan Aspirasi Mahasiswa Genap", singkat:"FORKAM GENAP", ketua:"Olivia", wakil:"Paulus", sekretaris:"", bendahara:"", spv:"Cathrine", tanggal:"Akhir Mei", deskripsi:""},
+  {urutan:7, semester:"Genap", judul:"ADHOC", singkat:"ADHOC", ketua:"Gisella", wakil:"Windriew", sekretaris:"", bendahara:"", spv:"Delvyn", tanggal:"Akhir Mei", deskripsi:""},
+  {urutan:8, semester:"Genap", judul:"Studi Banding", singkat:"STUBAN", ketua:"Sherly", wakil:"Nadira", sekretaris:"", bendahara:"", spv:"Jonathan & Nicholas", tanggal:"Menyusul", deskripsi:""},
+  {urutan:9, semester:"Genap", judul:"Forum Lembaga Mahasiswa", singkat:"FORLEMA", ketua:"Jessica", wakil:"Richard", sekretaris:"", bendahara:"", spv:"Davina", tanggal:"Akhir Juli", deskripsi:""}
 ];
+const PANITIA = [["ketua","Ketua Pelaksana"],["wakil","Wakil Ketua Pelaksana"],["sekretaris","Sekretaris"],["bendahara","Bendahara"],["spv","SPV"]];
 
 let pengurus = DEFAULT_PENGURUS.slice();
 let proker = DEFAULT_PROKER.slice();
@@ -436,6 +494,8 @@ function renderStruktur(){
 
   $("komisiGrid").innerHTML = KOMISI.map(k => {
     const ang = anggotaGrup(k.kode);
+    const pic = ang.filter(a => /^PIC/i.test(a.jabatan));
+    const tim = ang.filter(a => !/^PIC/i.test(a.jabatan));
     return `
     <div class="komisi">
       <div class="komisi-head">
@@ -443,29 +503,40 @@ function renderStruktur(){
         <div><h3>Komisi ${k.no} — ${esc(k.nama)}</h3><small>${esc(k.sub)}</small></div>
       </div>
       <div class="komisi-body">
-        <h4>Pengurus</h4>
+        <h4>Pengertian & Kewajiban</h4>
+        <p class="pengertian">${esc(k.pengertian)}</p>
+        ${pic.length ? `<h4>PIC Komisi</h4><div class="pic">${pic.map(a=>`<span>${esc(a.nama)}</span>`).join("")}</div>` : ""}
+        <h4>Pengurus Komisi</h4>
         <div class="anggota">
-          ${ang.map((a,i)=>`
-            <div class="baris-orang ${i===0?'ketua':''}">
+          ${tim.map(a=>`
+            <div class="baris-orang ${/^Koordinator/i.test(a.jabatan)?'ketua':''}">
               <div class="avatar">${esc(inisial(a.nama))}</div>
               <div><div class="nama">${esc(a.nama)}</div><div class="jab">${esc(a.jabatan)}${a.nim ? " · " + esc(a.nim) : ""}</div></div>
             </div>`).join("") || `<div class="kosong">Belum ada pengurus.</div>`}
         </div>
-        <h4>Tugas & Fungsi</h4>
-        <ul class="tugas">${k.tugas.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+        <h4>Program Harian Komisi</h4>
+        <ul class="tugas">${k.program.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
       </div>
     </div>`;
   }).join("");
-  $("jmlAnggota").textContent = pengurus.length;
+  $("jmlAnggota").textContent = new Set(pengurus.map(p => String(p.nama).trim().toLowerCase()).filter(Boolean)).size;
 }
 
 function renderProker(){
-  $("prokerGrid").innerHTML = proker.slice().sort(byUrutan).map((p,i)=>`
+  const urut = proker.slice().sort(byUrutan);
+  const kartu = (p, no) => `
     <div class="proker">
-      <div class="proker-no">${i+1}</div>
+      <div class="proker-no">${no}</div>
       <span class="tag">${esc(p.singkat)}</span>
-      <h4>${esc(p.judul)}</h4><p>${esc(p.deskripsi)}</p>
-    </div>`).join("");
+      <h4>${esc(p.judul)}</h4>
+      ${p.deskripsi ? `<p>${esc(p.deskripsi)}</p>` : ""}
+      <dl class="panitia">${PANITIA.filter(([f]) => p[f]).map(([f,l]) => `<dt>${l}</dt><dd>${esc(p[f])}</dd>`).join("")}</dl>
+      ${p.tanggal ? `<div class="tgl">📅 ${esc(p.tanggal)}</div>` : ""}
+    </div>`;
+  $("prokerGrid").innerHTML = ["Ganjil","Genap"].map(s => {
+    const isi = urut.map((p,i) => ({p, no:i+1})).filter(x => (x.p.semester || "Ganjil") === s);
+    return isi.length ? `<h3 class="semester">Semester ${s}</h3><div class="proker-grid">${isi.map(x => kartu(x.p, x.no)).join("")}</div>` : "";
+  }).join("");
 }
 
 function renderAspirasiInfo(){
@@ -560,7 +631,12 @@ function renderEditProker(){
         <input data-i="${i}" data-f="singkat" value="${esc(r.singkat)}" placeholder="Singkatan">
         <input data-i="${i}" data-f="judul" value="${esc(r.judul)}" placeholder="Nama program kerja">
         <button class="btn-kecil btn-hapus" data-aksi="hapus" data-i="${i}" title="Hapus">✕</button>
-        <textarea data-i="${i}" data-f="deskripsi" placeholder="Deskripsi">${esc(r.deskripsi)}</textarea>
+        <div class="proker-detail">
+          <select data-i="${i}" data-f="semester">${["Ganjil","Genap"].map(s=>`<option ${s===(r.semester||"Ganjil")?'selected':''}>${s}</option>`).join("")}</select>
+          <input data-i="${i}" data-f="tanggal" value="${esc(r.tanggal)}" placeholder="Tanggal pelaksanaan">
+          ${PANITIA.map(([f,l]) => `<input data-i="${i}" data-f="${f}" value="${esc(r[f])}" placeholder="${l}">`).join("")}
+        </div>
+        <textarea data-i="${i}" data-f="deskripsi" placeholder="Deskripsi (opsional)">${esc(r.deskripsi)}</textarea>
       </div>`).join("") +
     `<button class="btn-kecil btn-tambah" data-aksi="tambah-proker">+ Tambah Program Kerja</button>
      <div class="admin-simpan"><button class="btn btn-ungu" data-aksi="simpan-proker">Simpan Program Kerja</button></div>`;
@@ -628,11 +704,11 @@ $("adminIsi").addEventListener("click", async e => {
     case "tambah-pengurus":
       draf.push({ grup:b.dataset.grup, urutan:999, jabatan:"Anggota", nama:"", nim:"" }); renderEditPengurus(); break;
     case "tambah-proker":
-      draf.push({ urutan:999, judul:"", singkat:"", deskripsi:"" }); renderEditProker(); break;
+      draf.push({ urutan:999, semester:"Genap", judul:"", singkat:"", deskripsi:"", tanggal:"", ketua:"", wakil:"", sekretaris:"", bendahara:"", spv:"" }); renderEditProker(); break;
     case "simpan-pengurus": await simpanTabel("pengurus", ["grup","jabatan","nama","nim"]); break;
     case "simpan-proker":
       if (draf.some(r => !r._hapus && !String(r.judul).trim())){ toast("Nama program kerja tidak boleh kosong"); return; }
-      await simpanTabel("proker", ["judul","singkat","deskripsi"]); break;
+      await simpanTabel("proker", ["semester","judul","singkat","deskripsi","tanggal","ketua","wakil","sekretaris","bendahara","spv"]); break;
     case "hapus-aspirasi":
       if (!confirm("Hapus aspirasi ini secara permanen?")) return;
       { const { error } = await db.from("aspirasi").delete().eq("id", b.dataset.id);
