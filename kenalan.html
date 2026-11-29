@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenalan Yuk! · DPM FTI</title>
+<meta name="description" content="Kenalan dengan seluruh pengurus DPM FTI Universitas Tarumanagara periode 2026/2027.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="halaman-kenalan">
+
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="brand" aria-label="DPM FTI — kembali ke beranda"><span class="logo"><img src="assets/logo-dpm-fti.png" alt="Logo DPM FTI Universitas Tarumanagara" width="640" height="396"><span class="logo-sep" aria-hidden="true"></span><img src="assets/logo-untar-fti.png" alt="Logo Fakultas Teknologi Informasi UNTAR" width="640" height="259"></span></a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <ul class="menu" id="menu">
+      <li><a href="index.html#beranda">Beranda</a></li>
+      <li><a href="index.html#tentang">Tentang</a></li>
+      <li><a href="index.html#struktur">Struktur</a></li>
+      <li><a href="kenalan.html" class="aktif" aria-current="page">Kenalan Yuk</a></li>
+      <li><a href="index.html#proker">Program Kerja</a></li>
+      <li><a href="index.html#aspirasi">Aspirasi</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero-kecil">
+  <div class="wrap">
+    <span class="badge">Pengurus DPM FTI · Periode 2026/2027</span>
+    <h1>Kenalan Yuk!</h1>
+    <p>Ini wajah-wajah di balik DPM FTI. Klik fotonya untuk melihat biodata lengkap.</p>
+  </div>
+</header>
+
+<section id="kenalan">
+  <div class="wrap">
+    <div class="tab-bar" id="kenalanTab" role="tablist" aria-label="Filter pengurus"></div>
+    <div id="kenalanGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span class="foot-logo"><img src="assets/logo-dpm-fti.png" alt="Logo DPM FTI" width="640" height="396" loading="lazy"><span class="logo-sep" aria-hidden="true"></span><img src="assets/logo-untar-fti.png" alt="Logo Fakultas Teknologi Informasi UNTAR" width="640" height="259" loading="lazy"></span>
+    <p class="foot-nama">Dewan Perwakilan Mahasiswa<br>Fakultas Teknologi Informasi · Universitas Tarumanagara</p>
+
+    <h4>Komisi</h4>
+    <ul class="foot-komisi">
+      <li><a href="index.html#struktur"><b>1</b>Advocation and Legislation</a></li>
+      <li><a href="index.html#struktur"><b>2</b>Controlling and Budgeting</a></li>
+      <li><a href="index.html#struktur"><b>3</b>Public Relation</a></li>
+      <li><a href="index.html#struktur"><b>4</b>Development and Administration</a></li>
+    </ul>
+
+    <h4>Ikuti &amp; Hubungi Kami</h4>
+    <div class="sosmed" id="sosmed"></div>
+
+    <div class="copy">© <span id="tahun"></span> DPM FTI · Aspiratif · Transparan · Profesional</div>
+  </div>
+</footer>
+
+<div class="modal" id="bio" role="dialog" aria-modal="true" aria-labelledby="bioJudul">
+  <div class="bio-kartu">
+    <button class="bio-x" id="bioTutup" aria-label="Tutup">×</button>
+    <div id="bioIsi"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
