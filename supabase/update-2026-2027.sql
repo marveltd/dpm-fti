@@ -5,7 +5,8 @@
 --  (Tabel aspirasi dan admin tidak disentuh.)
 -- =====================================================================
 
--- Kolom baru untuk detail program kerja
+-- Kolom baru
+alter table public.pengurus add column if not exists foto text not null default '';
 alter table public.proker add column if not exists semester   text not null default 'Ganjil';
 alter table public.proker add column if not exists tanggal    text not null default '';
 alter table public.proker add column if not exists ketua      text not null default '';
@@ -14,46 +15,47 @@ alter table public.proker add column if not exists sekretaris text not null defa
 alter table public.proker add column if not exists bendahara  text not null default '';
 alter table public.proker add column if not exists spv        text not null default '';
 
--- ---------- PENGURUS ----------
+-- ---------- PENGURUS (nama & NIM) ----------
 delete from public.pengurus;
-insert into public.pengurus (grup, urutan, jabatan, nama) values
-  ('bph',1,'Ketua Umum','Cathrine Sandrina'),
-  ('bph',2,'Wakil Internal','Delvyn Putra'),
-  ('bph',3,'Wakil Eksternal','Jonathan Sanjaya'),
-  ('bph',4,'Sekretaris Umum','Davina Laura Liawan'),
-  ('bph',5,'Bendahara Umum','Nicholas Henry Yudhistira'),
+insert into public.pengurus (grup, urutan, jabatan, nama, nim) values
+  ('bph',1,'Ketua Umum','Cathrine Sandrina','535240075'),
+  ('bph',2,'Wakil Internal','Delvyn Putra','535240090'),
+  ('bph',3,'Wakil Eksternal','Jonathan Sanjaya','535240058'),
+  ('bph',4,'Sekretaris Umum','Davina Laura Liawan','825240120'),
+  ('bph',5,'Bendahara Umum','Nicholas Henry Yudhistira','535240099'),
 
-  ('k1',1,'PIC Komisi','Jonathan Sanjaya'),
-  ('k1',2,'PIC Komisi','Delvyn Putra'),
-  ('k1',3,'Koordinator','Yael Rehuellah'),
-  ('k1',4,'Wakil Koordinator','Alexander Febrian Situmorang'),
-  ('k1',5,'Anggota','Rio Jovano Abner'),
-  ('k1',6,'Anggota','Marvel Timothy Djajadi'),
-  ('k1',7,'Anggota','Filbert Ferdinand'),
+  ('k1',1,'PIC Komisi','Jonathan Sanjaya','535240058'),
+  ('k1',2,'PIC Komisi','Delvyn Putra','535240090'),
+  ('k1',3,'Koordinator','Yael Rehuellah','535250175'),
+  ('k1',4,'Wakil Koordinator','Alexander Febrian Situmorang','535250193'),
+  ('k1',5,'Anggota','Rio','825250022'),
+  ('k1',6,'Anggota','Jovano Abner','535240200'),
+  ('k1',7,'Anggota','Marvel Timothy Djajadi','825250050'),
+  ('k1',8,'Anggota','Filbert Ferdinand','535240135'),
 
-  ('k2',1,'PIC Komisi','Davina Laura Liawan'),
-  ('k2',2,'PIC Komisi','Delvyn Putra'),
-  ('k2',3,'Koordinator','Kania Saraswati Sumantri'),
-  ('k2',4,'Wakil Koordinator','Paulus Kassapa S.S.'),
-  ('k2',5,'Anggota','Elysia Nyoman'),
-  ('k2',6,'Anggota','Richard Harris Yuwono'),
-  ('k2',7,'Anggota','Nadira Meisa Putri'),
+  ('k2',1,'PIC Komisi','Davina Laura Liawan','825240120'),
+  ('k2',2,'PIC Komisi','Delvyn Putra','535240090'),
+  ('k2',3,'Koordinator','Kania Saraswati Sumantri','825250075'),
+  ('k2',4,'Wakil Koordinator','Paulus Kassapa Sobhita S.','535250155'),
+  ('k2',5,'Anggota','Elysia Nyoman','535250056'),
+  ('k2',6,'Anggota','Richard Harris Yuwono','535250058'),
+  ('k2',7,'Anggota','Meisa Putri Nadira','535250066'),
 
-  ('k3',1,'PIC Komisi','Nicholas Henry Yudhistira'),
-  ('k3',2,'PIC Komisi','Cathrine Sandrina'),
-  ('k3',3,'Koordinator','Nicholas Rangga'),
-  ('k3',4,'Wakil Koordinator','Gisella Aureliu'),
-  ('k3',5,'Anggota','Muhammad Kurnia Saputra'),
-  ('k3',6,'Anggota','Jessica Jeslyn Sutanto'),
-  ('k3',7,'Anggota','Olivia Anastasha Setiawan'),
+  ('k3',1,'PIC Komisi','Nicholas Henry Yudhistira','535240099'),
+  ('k3',2,'PIC Komisi','Cathrine Sandrina','535240075'),
+  ('k3',3,'Koordinator','Nicholas Rangga Wicaksono','825250144'),
+  ('k3',4,'Wakil Koordinator','Gisella Aureliu','825250078'),
+  ('k3',5,'Anggota','Muhammad Kurnia Saputra','535240196'),
+  ('k3',6,'Anggota','Jessica Jeslyn Sutanto','535250093'),
+  ('k3',7,'Anggota','Olivia Anastasha Setiawan','825250042'),
 
-  ('k4',1,'PIC Komisi','Cathrine Sandrina'),
-  ('k4',2,'PIC Komisi','Nicholas Henry Yudhistira'),
-  ('k4',3,'Koordinator','Josephine Asnat'),
-  ('k4',4,'Wakil Koordinator','Windriew Aeron Siaury'),
-  ('k4',5,'Anggota','Sherly Tamara'),
-  ('k4',6,'Anggota','Lysander Jansen'),
-  ('k4',7,'Anggota','Salvator Chrisento Salim');
+  ('k4',1,'PIC Komisi','Cathrine Sandrina','535240075'),
+  ('k4',2,'PIC Komisi','Nicholas Henry Yudhistira','535240099'),
+  ('k4',3,'Koordinator','Josephine Asnat','535250072'),
+  ('k4',4,'Wakil Koordinator','Windriew Aeron Siaury','535250168'),
+  ('k4',5,'Anggota','Sherly Tamara','535250068'),
+  ('k4',6,'Anggota','Lysander Jansen Salvator','825240050'),
+  ('k4',7,'Anggota','Chrisento Salim','535250171');
 
 -- ---------- PROGRAM KERJA ----------
 delete from public.proker;
@@ -66,4 +68,4 @@ insert into public.proker (urutan, semester, judul, singkat, ketua, wakil, sekre
   (6,'Genap','Forum Komunikasi dan Aspirasi Mahasiswa Genap','FORKAM GENAP','Olivia','Paulus','Angmud','Josephine','Cathrine','Akhir Mei',''),
   (7,'Genap','ADHOC','ADHOC','Gisella Aureliu','Windriew Aeron Siaury','Rio','Angmud','Delvyn','Akhir Mei',''),
   (8,'Genap','Studi Banding','STUBAN','Sherly Tamara','Meisa Putri Nadira','Yael Rehuellah','Nicholas Rangga Wicaksono','Jonathan & Nicholas','Menyusul (menyesuaikan dari kampus)',''),
-  (9,'Genap','Forum Lembaga Mahasiswa','FORLEMA','Jessica Jeslyn Sutanto','Richard Harris Yuwono','Marvel Timothy Djajadi','Elisya Nyoman','Davina','Akhir Juli','');
+  (9,'Genap','Forum Lembaga Mahasiswa','FORLEMA','Jessica Jeslyn Sutanto','Richard Harris Yuwono','Marvel Timothy Djajadi','Elysia Nyoman','Davina','Akhir Juli','');

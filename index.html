@@ -80,7 +80,7 @@
   .bph-box{background:#fff;border-radius:22px;padding:34px 24px;box-shadow:var(--bayangan);margin-bottom:40px;border-top:6px solid var(--ungu)}
   .bph-box > h3{text-align:center;color:var(--ungu-gelap);margin-bottom:6px;font-size:1.3rem}
   .bph-box > p{text-align:center;color:var(--abu);margin-bottom:26px;font-size:.92rem}
-  .orang{width:190px;text-align:center;background:#fff;border-radius:var(--radius);padding:20px 14px;border:1px solid #eadcf1;transition:.25s}
+  .orang{width:clamp(140px, calc((100% - 60px) / 4), 190px);text-align:center;background:#fff;border-radius:var(--radius);padding:20px 14px;border:1px solid #eadcf1;transition:.25s}
   .orang:hover{transform:translateY(-4px);box-shadow:var(--bayangan)}
   .avatar{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-weight:700;font-size:1.5rem;color:#fff;background:linear-gradient(135deg,var(--ungu),var(--ungu-muda));border:4px solid var(--ungu-pucat);overflow:hidden}
   .avatar img{width:100%;height:100%;object-fit:cover}
@@ -163,6 +163,35 @@
   .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(100px);background:var(--ungu-gelap);color:#fff;padding:12px 22px;border-radius:999px;transition:.3s;z-index:200;font-size:.9rem}
   .toast.tampil{transform:translateX(-50%) translateY(0)}
 
+  /* KARTU NAMA BISA DIKLIK */
+  button.orang,button.baris-orang{font-family:inherit;font-size:inherit;line-height:inherit;color:inherit;cursor:pointer;text-align:center}
+  button.baris-orang{width:100%;border:0;text-align:left}
+  button.baris-orang:hover,button.baris-orang:focus-visible{background:var(--ungu-pucat);outline:none;box-shadow:0 0 0 2px var(--ungu-muda)}
+  button.orang:focus-visible{outline:3px solid var(--emas);outline-offset:2px}
+  .baris-orang .panah{margin-left:auto;color:var(--ungu-muda);font-size:1.3rem;line-height:1}
+  .orang .lihat{font-size:.72rem;color:var(--ungu-muda);margin-top:6px}
+  .orang.utama .lihat{color:var(--emas)}
+  .pic button{background:var(--ungu);color:#fff;font-family:inherit;font-size:.8rem;font-weight:600;padding:5px 12px;border-radius:999px;border:0;cursor:pointer}
+  .pic button:hover,.pic button:focus-visible{background:var(--ungu-tua);outline:2px solid var(--emas)}
+
+  /* POP-UP BIODATA */
+  .bio-kartu{background:#fff;border-radius:22px;width:100%;max-width:360px;position:relative;overflow:hidden;text-align:center;padding:0 24px 24px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+  .bio-kartu::before{content:"";position:absolute;left:0;right:0;top:0;height:110px;background:linear-gradient(135deg,var(--ungu-gelap),var(--ungu),var(--ungu-muda))}
+  .bio-x{position:absolute;top:10px;right:12px;z-index:2;background:rgba(255,255,255,.2);border:0;color:#fff;width:34px;height:34px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+  .bio-foto{position:relative;z-index:1;width:130px;height:130px;margin:40px auto 14px;border-radius:50%;border:5px solid #fff;background:var(--ungu-pucat);box-shadow:var(--bayangan);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+  .bio-foto img{width:100%;height:100%;object-fit:cover}
+  .bio-inisial{font-size:2.4rem;font-weight:800;color:var(--ungu);line-height:1}
+  .bio-foto small{font-size:.7rem;color:var(--abu);margin-top:6px}
+  .bio-kartu h3{color:var(--ungu-gelap);font-size:1.25rem;line-height:1.3}
+  .bio-nim{display:inline-flex;gap:10px;align-items:center;background:var(--ungu-pucat);border-radius:999px;padding:6px 16px;margin:10px 0 18px}
+  .bio-nim span{font-size:.75rem;color:var(--abu);font-weight:600}
+  .bio-nim b{color:var(--ungu);letter-spacing:1px}
+  .bio-jab{text-align:left;border-top:1px solid #eee;padding-top:14px;display:grid;gap:8px}
+  .bio-label{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--ungu-muda);font-weight:600}
+  .bio-jab div{background:#faf6fc;border-left:4px solid var(--ungu);border-radius:10px;padding:8px 12px}
+  .bio-jab b{display:block;font-size:.9rem}
+  .bio-jab small{color:var(--abu);font-size:.78rem}
+
   /* KONTEN PDF 2026/2027 */
   .pengertian{font-size:.9rem;color:#4a4152;margin-bottom:16px}
   .pic{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
@@ -193,7 +222,7 @@
   .btn-tambah{background:var(--ungu-pucat);color:var(--ungu)}
   .btn-hapus{background:#fde8ea;color:#b4232f;width:36px;height:36px;padding:0;border-radius:10px}
   .btn-keluar{background:#eee;color:var(--teks)}
-  .baris-edit{display:grid;grid-template-columns:1fr 1.4fr .8fr 36px;gap:8px;align-items:center;margin-bottom:8px}
+  .baris-edit{display:grid;grid-template-columns:1fr 1.4fr .8fr 1fr 36px;gap:8px;align-items:center;margin-bottom:8px}
   .baris-proker{display:grid;grid-template-columns:110px 1fr 36px;gap:8px;margin-bottom:12px;padding:10px;border-radius:12px;background:#faf6fc}
   .baris-proker textarea{grid-column:1 / 3;min-height:60px}
   .baris-edit input,.baris-proker input,.baris-proker textarea{padding:8px 10px;font-size:.85rem}
@@ -355,6 +384,13 @@
   </div>
 </div>
 
+<div class="modal" id="bio" role="dialog" aria-modal="true" aria-labelledby="bioJudul">
+  <div class="bio-kartu">
+    <button class="bio-x" id="bioTutup" aria-label="Tutup">×</button>
+    <div id="bioIsi"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -419,7 +455,19 @@ const KOMISI = [
 const GRUP = [{kode:"bph", label:"BPH Inti"}, ...KOMISI.map(k => ({kode:k.kode, label:`Komisi ${k.no} — ${k.nama}`}))];
 
 /* Data bawaan: tampil bila database belum tersambung / gagal dimuat */
-const P = (grup, urutan, jabatan, nama) => ({grup, urutan, jabatan, nama, nim:""});
+const NIM = {
+  "Cathrine Sandrina":"535240075", "Delvyn Putra":"535240090", "Jonathan Sanjaya":"535240058",
+  "Davina Laura Liawan":"825240120", "Nicholas Henry Yudhistira":"535240099",
+  "Yael Rehuellah":"535250175", "Alexander Febrian Situmorang":"535250193", "Rio":"825250022",
+  "Jovano Abner":"535240200", "Marvel Timothy Djajadi":"825250050", "Filbert Ferdinand":"535240135",
+  "Kania Saraswati Sumantri":"825250075", "Paulus Kassapa Sobhita S.":"535250155", "Elysia Nyoman":"535250056",
+  "Richard Harris Yuwono":"535250058", "Meisa Putri Nadira":"535250066",
+  "Nicholas Rangga Wicaksono":"825250144", "Gisella Aureliu":"825250078", "Muhammad Kurnia Saputra":"535240196",
+  "Jessica Jeslyn Sutanto":"535250093", "Olivia Anastasha Setiawan":"825250042",
+  "Josephine Asnat":"535250072", "Windriew Aeron Siaury":"535250168", "Sherly Tamara":"535250068",
+  "Lysander Jansen Salvator":"825240050", "Chrisento Salim":"535250171"
+};
+const P = (grup, urutan, jabatan, nama) => ({grup, urutan, jabatan, nama, nim:NIM[nama] || "", foto:""});
 const DEFAULT_PENGURUS = [
   P("bph",1,"Ketua Umum","Cathrine Sandrina"),
   P("bph",2,"Wakil Internal","Delvyn Putra"),
@@ -428,16 +476,16 @@ const DEFAULT_PENGURUS = [
   P("bph",5,"Bendahara Umum","Nicholas Henry Yudhistira"),
   P("k1",1,"PIC Komisi","Jonathan Sanjaya"), P("k1",2,"PIC Komisi","Delvyn Putra"),
   P("k1",3,"Koordinator","Yael Rehuellah"), P("k1",4,"Wakil Koordinator","Alexander Febrian Situmorang"),
-  P("k1",5,"Anggota","Rio Jovano Abner"), P("k1",6,"Anggota","Marvel Timothy Djajadi"), P("k1",7,"Anggota","Filbert Ferdinand"),
+  P("k1",5,"Anggota","Rio"), P("k1",6,"Anggota","Jovano Abner"), P("k1",7,"Anggota","Marvel Timothy Djajadi"), P("k1",8,"Anggota","Filbert Ferdinand"),
   P("k2",1,"PIC Komisi","Davina Laura Liawan"), P("k2",2,"PIC Komisi","Delvyn Putra"),
-  P("k2",3,"Koordinator","Kania Saraswati Sumantri"), P("k2",4,"Wakil Koordinator","Paulus Kassapa S.S."),
-  P("k2",5,"Anggota","Elysia Nyoman"), P("k2",6,"Anggota","Richard Harris Yuwono"), P("k2",7,"Anggota","Nadira Meisa Putri"),
+  P("k2",3,"Koordinator","Kania Saraswati Sumantri"), P("k2",4,"Wakil Koordinator","Paulus Kassapa Sobhita S."),
+  P("k2",5,"Anggota","Elysia Nyoman"), P("k2",6,"Anggota","Richard Harris Yuwono"), P("k2",7,"Anggota","Meisa Putri Nadira"),
   P("k3",1,"PIC Komisi","Nicholas Henry Yudhistira"), P("k3",2,"PIC Komisi","Cathrine Sandrina"),
-  P("k3",3,"Koordinator","Nicholas Rangga"), P("k3",4,"Wakil Koordinator","Gisella Aureliu"),
+  P("k3",3,"Koordinator","Nicholas Rangga Wicaksono"), P("k3",4,"Wakil Koordinator","Gisella Aureliu"),
   P("k3",5,"Anggota","Muhammad Kurnia Saputra"), P("k3",6,"Anggota","Jessica Jeslyn Sutanto"), P("k3",7,"Anggota","Olivia Anastasha Setiawan"),
   P("k4",1,"PIC Komisi","Cathrine Sandrina"), P("k4",2,"PIC Komisi","Nicholas Henry Yudhistira"),
   P("k4",3,"Koordinator","Josephine Asnat"), P("k4",4,"Wakil Koordinator","Windriew Aeron Siaury"),
-  P("k4",5,"Anggota","Sherly Tamara"), P("k4",6,"Anggota","Lysander Jansen"), P("k4",7,"Anggota","Salvator Chrisento Salim")
+  P("k4",5,"Anggota","Sherly Tamara"), P("k4",6,"Anggota","Lysander Jansen Salvator"), P("k4",7,"Anggota","Chrisento Salim")
 ];
 const DEFAULT_PROKER = [
   {urutan:1, semester:"Ganjil", judul:"Rapat Kerja Mahasiswa", singkat:"RAKERMA", ketua:"Delvyn", wakil:"Alexander", sekretaris:"Gisella", bendahara:"Sherly", spv:"Cathrine", tanggal:"18 September 2026", deskripsi:""},
@@ -448,7 +496,7 @@ const DEFAULT_PROKER = [
   {urutan:6, semester:"Genap", judul:"Forum Komunikasi dan Aspirasi Mahasiswa Genap", singkat:"FORKAM GENAP", ketua:"Olivia", wakil:"Paulus", sekretaris:"Angmud", bendahara:"Josephine", spv:"Cathrine", tanggal:"Akhir Mei", deskripsi:""},
   {urutan:7, semester:"Genap", judul:"ADHOC", singkat:"ADHOC", ketua:"Gisella Aureliu", wakil:"Windriew Aeron Siaury", sekretaris:"Rio", bendahara:"Angmud", spv:"Delvyn", tanggal:"Akhir Mei", deskripsi:""},
   {urutan:8, semester:"Genap", judul:"Studi Banding", singkat:"STUBAN", ketua:"Sherly Tamara", wakil:"Meisa Putri Nadira", sekretaris:"Yael Rehuellah", bendahara:"Nicholas Rangga Wicaksono", spv:"Jonathan & Nicholas", tanggal:"Menyusul (menyesuaikan dari kampus)", deskripsi:""},
-  {urutan:9, semester:"Genap", judul:"Forum Lembaga Mahasiswa", singkat:"FORLEMA", ketua:"Jessica Jeslyn Sutanto", wakil:"Richard Harris Yuwono", sekretaris:"Marvel Timothy Djajadi", bendahara:"Elisya Nyoman", spv:"Davina", tanggal:"Akhir Juli", deskripsi:""}
+  {urutan:9, semester:"Genap", judul:"Forum Lembaga Mahasiswa", singkat:"FORLEMA", ketua:"Jessica Jeslyn Sutanto", wakil:"Richard Harris Yuwono", sekretaris:"Marvel Timothy Djajadi", bendahara:"Elysia Nyoman", spv:"Davina", tanggal:"Akhir Juli", deskripsi:""}
 ];
 const PANITIA = [["ketua","Ketua Pelaksana"],["wakil","Wakil Ketua Pelaksana"],["sekretaris","Sekretaris"],["bendahara","Bendahara"],["spv","SPV"]];
 
@@ -478,15 +526,44 @@ async function muatData(){
 }
 
 /* ================= RENDER ================= */
+/* ================= BIODATA ================= */
+const amanURL = u => /^https:\/\//i.test(String(u||"").trim()) ? String(u).trim() : "";
+const avatarHTML = o => amanURL(o.foto)
+  ? `<div class="avatar"><img src="${esc(amanURL(o.foto))}" alt="" loading="lazy"></div>`
+  : `<div class="avatar">${esc(inisial(o.nama))}</div>`;
+const labelGrup = g => g === "bph" ? "BPH Inti" : `Komisi ${KOMISI.find(k=>k.kode===g)?.no ?? ""} — ${KOMISI.find(k=>k.kode===g)?.nama ?? ""}`;
+
+function bukaBiodata(nama){
+  const baris = pengurus.filter(p => p.nama === nama).sort((a,b) => GRUP.findIndex(g=>g.kode===a.grup) - GRUP.findIndex(g=>g.kode===b.grup));
+  if (!baris.length) return;
+  const nim = baris.map(b=>b.nim).find(Boolean) || "-";
+  const foto = baris.map(b=>amanURL(b.foto)).find(Boolean);
+  $("bioIsi").innerHTML = `
+    <div class="bio-foto">${foto ? `<img src="${esc(foto)}" alt="Foto ${esc(nama)}">` : `<div class="bio-inisial">${esc(inisial(nama))}</div><small>Foto menyusul</small>`}</div>
+    <h3 id="bioJudul">${esc(nama)}</h3>
+    <div class="bio-nim"><span>NIM</span><b>${esc(nim)}</b></div>
+    <div class="bio-jab">
+      <span class="bio-label">Jabatan di DPM FTI 2026/2027</span>
+      ${baris.map(b => `<div><b>${esc(b.jabatan)}</b><small>${esc(labelGrup(b.grup))}</small></div>`).join("")}
+    </div>`;
+  $("bio").classList.add("buka");
+  $("bioTutup").focus();
+}
+const tutupBiodata = () => $("bio").classList.remove("buka");
+$("struktur").addEventListener("click", e => { const b = e.target.closest("[data-nama]"); if (b) bukaBiodata(b.dataset.nama); });
+$("bioTutup").onclick = tutupBiodata;
+$("bio").onclick = e => { if (e.target.id === "bio") tutupBiodata(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape"){ tutupBiodata(); $("modal").classList.remove("buka"); } });
+
 function renderStruktur(){
   const [ketua, ...lain] = anggotaGrup("bph");
   const kartu = (o, utama) => `
-    <div class="orang ${utama?'utama':''}">
-      <div class="avatar">${esc(inisial(o.nama))}</div>
+    <button type="button" class="orang ${utama?'utama':''}" data-nama="${esc(o.nama)}" aria-label="Lihat biodata ${esc(o.nama)}">
+      ${avatarHTML(o)}
       <span class="jabatan">${esc(o.jabatan)}</span>
       <div class="nama">${esc(o.nama)}</div>
-      <div class="nim">${esc(o.nim)}</div>
-    </div>`;
+      <div class="lihat">Lihat biodata</div>
+    </button>`;
   $("bph").innerHTML = ketua ? `
     <div class="tingkat">${kartu(ketua,true)}</div>
     ${lain.length ? `<div class="konektor"></div><div class="tingkat">${lain.map(o=>kartu(o)).join("")}</div>` : ""}`
@@ -505,14 +582,15 @@ function renderStruktur(){
       <div class="komisi-body">
         <h4>Pengertian & Kewajiban</h4>
         <p class="pengertian">${esc(k.pengertian)}</p>
-        ${pic.length ? `<h4>PIC Komisi</h4><div class="pic">${pic.map(a=>`<span>${esc(a.nama)}</span>`).join("")}</div>` : ""}
+        ${pic.length ? `<h4>PIC Komisi</h4><div class="pic">${pic.map(a=>`<button type="button" data-nama="${esc(a.nama)}" aria-label="Lihat biodata ${esc(a.nama)}">${esc(a.nama)}</button>`).join("")}</div>` : ""}
         <h4>Pengurus Komisi</h4>
         <div class="anggota">
           ${tim.map(a=>`
-            <div class="baris-orang ${/^Koordinator/i.test(a.jabatan)?'ketua':''}">
-              <div class="avatar">${esc(inisial(a.nama))}</div>
-              <div><div class="nama">${esc(a.nama)}</div><div class="jab">${esc(a.jabatan)}${a.nim ? " · " + esc(a.nim) : ""}</div></div>
-            </div>`).join("") || `<div class="kosong">Belum ada pengurus.</div>`}
+            <button type="button" class="baris-orang ${/^Koordinator/i.test(a.jabatan)?'ketua':''}" data-nama="${esc(a.nama)}" aria-label="Lihat biodata ${esc(a.nama)}">
+              ${avatarHTML(a)}
+              <div><div class="nama">${esc(a.nama)}</div><div class="jab">${esc(a.jabatan)}</div></div>
+              <span class="panah">›</span>
+            </button>`).join("") || `<div class="kosong">Belum ada pengurus.</div>`}
         </div>
         <h4>Program Harian Komisi</h4>
         <ul class="tugas">${k.program.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
@@ -617,7 +695,8 @@ function renderEditPengurus(){
       <div class="baris-edit">
         <input data-i="${i}" data-f="jabatan" value="${esc(r.jabatan)}" placeholder="Jabatan">
         <input data-i="${i}" data-f="nama" value="${esc(r.nama)}" placeholder="Nama">
-        <input data-i="${i}" data-f="nim" value="${esc(r.nim)}" placeholder="NIM">
+        <input data-i="${i}" data-f="nim" value="${esc(r.nim)}" placeholder="NIM" inputmode="numeric">
+        <input data-i="${i}" data-f="foto" value="${esc(r.foto)}" placeholder="Link foto (https://…)">
         <button class="btn-kecil btn-hapus" data-aksi="hapus" data-i="${i}" title="Hapus">✕</button>
       </div>`).join("")}
     <button class="btn-kecil btn-tambah" data-aksi="tambah-pengurus" data-grup="${g.kode}">+ Tambah</button>
@@ -702,10 +781,10 @@ $("adminIsi").addEventListener("click", async e => {
     case "keluar": await db.auth.signOut(); renderLogin(); toast("Berhasil keluar"); break;
     case "hapus": draf[b.dataset.i]._hapus = true; tabAdmin === "pengurus" ? renderEditPengurus() : renderEditProker(); break;
     case "tambah-pengurus":
-      draf.push({ grup:b.dataset.grup, urutan:999, jabatan:"Anggota", nama:"", nim:"" }); renderEditPengurus(); break;
+      draf.push({ grup:b.dataset.grup, urutan:999, jabatan:"Anggota", nama:"", nim:"", foto:"" }); renderEditPengurus(); break;
     case "tambah-proker":
       draf.push({ urutan:999, semester:"Genap", judul:"", singkat:"", deskripsi:"", tanggal:"", ketua:"", wakil:"", sekretaris:"", bendahara:"", spv:"" }); renderEditProker(); break;
-    case "simpan-pengurus": await simpanTabel("pengurus", ["grup","jabatan","nama","nim"]); break;
+    case "simpan-pengurus": await simpanTabel("pengurus", ["grup","jabatan","nama","nim","foto"]); break;
     case "simpan-proker":
       if (draf.some(r => !r._hapus && !String(r.judul).trim())){ toast("Nama program kerja tidak boleh kosong"); return; }
       await simpanTabel("proker", ["semester","judul","singkat","deskripsi","tanggal","ketua","wakil","sekretaris","bendahara","spv"]); break;
