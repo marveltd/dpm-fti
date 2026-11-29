@@ -163,6 +163,36 @@
   .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(100px);background:var(--ungu-gelap);color:#fff;padding:12px 22px;border-radius:999px;transition:.3s;z-index:200;font-size:.9rem}
   .toast.tampil{transform:translateX(-50%) translateY(0)}
 
+  /* ASPIRASI INFO */
+  .asp-angka{background:var(--ungu-pucat);border-radius:14px;padding:18px;margin:18px 0;display:flex;align-items:baseline;gap:10px}
+  .asp-angka b{font-size:2.2rem;color:var(--ungu);font-weight:800}
+  .asp-angka span{color:var(--abu)}
+  .alur{padding-left:20px;font-size:.9rem;color:#4a4152}
+  .alur li{margin-bottom:6px}
+  .status-db{margin-top:14px;font-size:.78rem;color:var(--abu)}
+
+  /* PANEL ADMIN */
+  .admin-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px}
+  .admin-bar .tab{padding:7px 14px;font-size:.82rem}
+  .admin-bar .kanan{margin-left:auto;font-size:.78rem;color:var(--abu)}
+  .btn-kecil{padding:7px 14px;font-size:.82rem;border-radius:999px;border:0;cursor:pointer;font-family:inherit;font-weight:600}
+  .btn-tambah{background:var(--ungu-pucat);color:var(--ungu)}
+  .btn-hapus{background:#fde8ea;color:#b4232f;width:36px;height:36px;padding:0;border-radius:10px}
+  .btn-keluar{background:#eee;color:var(--teks)}
+  .baris-edit{display:grid;grid-template-columns:1fr 1.4fr .8fr 36px;gap:8px;align-items:center;margin-bottom:8px}
+  .baris-proker{display:grid;grid-template-columns:110px 1fr 36px;gap:8px;margin-bottom:12px;padding:10px;border-radius:12px;background:#faf6fc}
+  .baris-proker textarea{grid-column:1 / 3;min-height:60px}
+  .baris-edit input,.baris-proker input,.baris-proker textarea{padding:8px 10px;font-size:.85rem}
+  .admin-simpan{position:sticky;bottom:-22px;background:#fff;padding:14px 0 4px;margin-top:10px;border-top:1px solid #eee;text-align:right}
+  .asp-admin{background:#faf6fc;border-radius:12px;padding:12px 14px;margin-bottom:10px;border-left:4px solid var(--ungu)}
+  .asp-admin .meta{font-size:.75rem;color:var(--abu);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+  .asp-admin p{margin:6px 0 10px;font-size:.9rem;white-space:pre-wrap}
+  .asp-admin .aksi{display:flex;gap:8px;align-items:center}
+  .asp-admin select{width:auto;padding:6px 10px;font-size:.8rem}
+  .asp-admin.st-selesai{border-left-color:#1d7a43}
+  .asp-admin.st-diproses{border-left-color:#d49b00}
+  .info{background:var(--ungu-pucat);padding:14px;border-radius:12px;font-size:.9rem;margin-top:14px}
+
   /* RESPONSIVE */
   @media (max-width:900px){
     .statistik{grid-template-columns:repeat(2,1fr)}
@@ -277,8 +307,15 @@
         </form>
       </div>
       <div class="kartu">
-        <h3>📋 Aspirasi Terbaru</h3>
-        <div class="daftar-aspirasi" id="daftarAsp"></div>
+        <h3>🔒 Aspirasimu Aman</h3>
+        <p style="color:var(--abu);font-size:.92rem">Setiap aspirasi tersimpan di database DPM FTI dan <b>hanya dapat dibaca oleh pengurus</b>. Kamu boleh mengirim tanpa nama.</p>
+        <div class="asp-angka"><b id="jmlAspirasi2">0</b><span>aspirasi sudah diterima</span></div>
+        <ol class="alur">
+          <li><b>Baru</b> — aspirasi diterima DPM</li>
+          <li><b>Diproses</b> — dibahas oleh komisi terkait</li>
+          <li><b>Selesai</b> — ditindaklanjuti</li>
+        </ol>
+        <p class="status-db" id="statusDb"></p>
       </div>
     </div>
   </div>
@@ -295,74 +332,96 @@
   </div>
 </footer>
 
-<button class="fab" id="fab" title="Edit nama pengurus">✏️</button>
+<button class="fab" id="fab" title="Panel admin" aria-label="Panel admin">✏️</button>
 
 <div class="modal" id="modal">
   <div class="modal-isi">
-    <div class="modal-head"><b>Edit Data Pengurus</b><button id="tutup" aria-label="Tutup">×</button></div>
-    <div class="modal-body" id="formEdit"></div>
-    <div class="modal-foot">
-      <button class="btn" style="background:#eee" id="reset">Reset Default</button>
-      <button class="btn btn-ungu" id="simpan">Simpan</button>
-    </div>
+    <div class="modal-head"><b>Panel Admin DPM FTI</b><button id="tutup" aria-label="Tutup">×</button></div>
+    <div class="modal-body" id="adminIsi"></div>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-/* ================= DATA DEFAULT ================= */
-const DEFAULT = {
-  bph: [
-    {jabatan:"Ketua Umum", nama:"Cathrine Sandrina", nim:"", utama:true},
-    {jabatan:"Wakil Ketua Eksternal", nama:"Jonathan Sanjaya", nim:""},
-    {jabatan:"Wakil Ketua Internal", nama:"Delvyn Putra", nim:""},
-    {jabatan:"Sekretaris Umum", nama:"Davina Laura Liawan", nim:""},
-    {jabatan:"Bendahara Umum", nama:"Nicholas Henry Yudhistira", nim:""}
-  ],
-  komisi: [
-    { no:1, nama:"Advocation & Legislation", sub:"Advokasi & Legislasi",
-      anggota:[{jabatan:"Ketua Komisi 1",nama:"Nama Ketua Komisi",nim:"NIM"},{jabatan:"Anggota",nama:"Nama Anggota",nim:"NIM"},{jabatan:"Anggota",nama:"Nama Anggota",nim:"NIM"}],
-      tugas:["Menampung & mengadvokasi aspirasi mahasiswa","Menyusun dan merevisi AD/ART serta peraturan organisasi","Mengkaji kebijakan fakultas yang berdampak pada mahasiswa"] },
-    { no:2, nama:"Controlling & Budgeting", sub:"Pengawasan & Anggaran",
-      anggota:[{jabatan:"Ketua Komisi 2",nama:"Nama Ketua Komisi",nim:"NIM"},{jabatan:"Anggota",nama:"Nama Anggota",nim:"NIM"},{jabatan:"Anggota",nama:"Nama Anggota",nim:"NIM"}],
-      tugas:["Mengawasi kinerja dan program kerja lembaga eksekutif","Memeriksa laporan pertanggungjawaban (LPJ)","Mengontrol transparansi penggunaan anggaran"] },
-    { no:3, nama:"Public Relation", sub:"Hubungan Masyarakat",
-      anggota:[{jabatan:"Ketua Komisi 3",nama:"Nama Ketua Komisi",nim:"NIM"},{jabatan:"Anggota",nama:"Nama Anggota",nim:"NIM"},{jabatan:"Anggota",nama:"Nama Anggota",nim:"NIM"}],
-      tugas:["Mengelola media sosial dan publikasi DPM","Menjalin relasi dengan lembaga internal & eksternal","Menyebarluaskan informasi dan hasil sidang"] },
-    { no:4, nama:"Development & Administration", sub:"Pengembangan & Administrasi",
-      anggota:[{jabatan:"Ketua Komisi 4",nama:"Nama Ketua Komisi",nim:"NIM"},{jabatan:"Anggota",nama:"Nama Anggota",nim:"NIM"},{jabatan:"Anggota",nama:"Nama Anggota",nim:"NIM"}],
-      tugas:["Mengelola surat-menyurat dan arsip organisasi","Mengembangkan kapasitas & kaderisasi anggota","Menyusun SOP dan tertib administrasi"] }
-  ]
-};
+/* ================= KONFIGURASI SUPABASE =================
+   Isi dari Supabase Dashboard → Project Settings → API:
+   - Project URL      → SUPABASE_URL
+   - anon public key  → SUPABASE_ANON_KEY
+   Anon key memang aman ditaruh di web: data dilindungi Row Level Security
+   (lihat supabase/setup.sql). JANGAN pernah menaruh "service_role" key di sini. */
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
 
-/* Urutan program kerja (ubah judul/singkatan/deskripsi di sini) */
-const PROKER = [
-  {judul:"Rapat Kerja Mahasiswa", singkat:"RAKERMA", desk:"Penyusunan dan pengesahan rencana program kerja lembaga kemahasiswaan FTI selama satu periode."},
-  {judul:"FTI Open House", singkat:"FTI OH", desk:"Pengenalan lembaga dan organisasi kemahasiswaan FTI kepada mahasiswa."},
-  {judul:"Forum Komunikasi dan Aspirasi Mahasiswa", singkat:"FORKAM", desk:"Forum terbuka untuk menampung aspirasi, kritik, dan saran mahasiswa FTI."},
-  {judul:"Legislative Training", singkat:"LT", desk:"Pelatihan dasar kelegislatifan: persidangan, penyusunan produk hukum, dan pengawasan."},
-  {judul:"Proker Angmud (Bakti Sosial)", singkat:"Bakti Sosial", desk:"Kegiatan bakti sosial yang diselenggarakan oleh anggota muda DPM FTI."},
-  {judul:"Forum Komunikasi dan Aspirasi Mahasiswa Genap", singkat:"FORKAM GENAP", desk:"Forum aspirasi mahasiswa lanjutan pada semester genap."},
-  {judul:"ADHOC", singkat:"ADHOC", desk:"Pembentukan panitia/tim ad hoc untuk menangani agenda khusus DPM FTI."},
-  {judul:"Studi Banding", singkat:"STUDI BANDING", desk:"Kunjungan dan bertukar wawasan dengan DPM fakultas atau universitas lain."},
-  {judul:"Forum Lembaga Mahasiswa", singkat:"FORLEMA", desk:"Forum koordinasi dan komunikasi antar lembaga kemahasiswaan."}
+const db = (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+/* ================= DATA TETAP ================= */
+const KOMISI = [
+  { no:1, kode:"k1", nama:"Advocation & Legislation", sub:"Advokasi & Legislasi",
+    tugas:["Menampung & mengadvokasi aspirasi mahasiswa","Menyusun dan merevisi AD/ART serta peraturan organisasi","Mengkaji kebijakan fakultas yang berdampak pada mahasiswa"] },
+  { no:2, kode:"k2", nama:"Controlling & Budgeting", sub:"Pengawasan & Anggaran",
+    tugas:["Mengawasi kinerja dan program kerja lembaga eksekutif","Memeriksa laporan pertanggungjawaban (LPJ)","Mengontrol transparansi penggunaan anggaran"] },
+  { no:3, kode:"k3", nama:"Public Relation", sub:"Hubungan Masyarakat",
+    tugas:["Mengelola media sosial dan publikasi DPM","Menjalin relasi dengan lembaga internal & eksternal","Menyebarluaskan informasi dan hasil sidang"] },
+  { no:4, kode:"k4", nama:"Development & Administration", sub:"Pengembangan & Administrasi",
+    tugas:["Mengelola surat-menyurat dan arsip organisasi","Mengembangkan kapasitas & kaderisasi anggota","Menyusun SOP dan tertib administrasi"] }
+];
+const GRUP = [{kode:"bph", label:"BPH Inti"}, ...KOMISI.map(k => ({kode:k.kode, label:`Komisi ${k.no} — ${k.nama}`}))];
+
+/* Data bawaan: tampil bila database belum tersambung / gagal dimuat */
+const DEFAULT_PENGURUS = [
+  {grup:"bph",urutan:1,jabatan:"Ketua Umum",nama:"Cathrine Sandrina",nim:""},
+  {grup:"bph",urutan:2,jabatan:"Wakil Ketua Eksternal",nama:"Jonathan Sanjaya",nim:""},
+  {grup:"bph",urutan:3,jabatan:"Wakil Ketua Internal",nama:"Delvyn Putra",nim:""},
+  {grup:"bph",urutan:4,jabatan:"Sekretaris Umum",nama:"Davina Laura Liawan",nim:""},
+  {grup:"bph",urutan:5,jabatan:"Bendahara Umum",nama:"Nicholas Henry Yudhistira",nim:""},
+  ...KOMISI.flatMap(k => [
+    {grup:k.kode,urutan:1,jabatan:`Ketua Komisi ${k.no}`,nama:"Nama Ketua Komisi",nim:""},
+    {grup:k.kode,urutan:2,jabatan:"Anggota",nama:"Nama Anggota",nim:""}
+  ])
+];
+const DEFAULT_PROKER = [
+  {urutan:1, judul:"Rapat Kerja Mahasiswa", singkat:"RAKERMA", deskripsi:"Penyusunan dan pengesahan rencana program kerja lembaga kemahasiswaan FTI selama satu periode."},
+  {urutan:2, judul:"FTI Open House", singkat:"FTI OH", deskripsi:"Pengenalan lembaga dan organisasi kemahasiswaan FTI kepada mahasiswa."},
+  {urutan:3, judul:"Forum Komunikasi dan Aspirasi Mahasiswa", singkat:"FORKAM", deskripsi:"Forum terbuka untuk menampung aspirasi, kritik, dan saran mahasiswa FTI."},
+  {urutan:4, judul:"Legislative Training", singkat:"LT", deskripsi:"Pelatihan dasar kelegislatifan: persidangan, penyusunan produk hukum, dan pengawasan."},
+  {urutan:5, judul:"Proker Angmud (Bakti Sosial)", singkat:"Bakti Sosial", deskripsi:"Kegiatan bakti sosial yang diselenggarakan oleh anggota muda DPM FTI."},
+  {urutan:6, judul:"Forum Komunikasi dan Aspirasi Mahasiswa Genap", singkat:"FORKAM GENAP", deskripsi:"Forum aspirasi mahasiswa lanjutan pada semester genap."},
+  {urutan:7, judul:"ADHOC", singkat:"ADHOC", deskripsi:"Pembentukan panitia/tim ad hoc untuk menangani agenda khusus DPM FTI."},
+  {urutan:8, judul:"Studi Banding", singkat:"STUDI BANDING", deskripsi:"Kunjungan dan bertukar wawasan dengan DPM fakultas atau universitas lain."},
+  {urutan:9, judul:"Forum Lembaga Mahasiswa", singkat:"FORLEMA", deskripsi:"Forum koordinasi dan komunikasi antar lembaga kemahasiswaan."}
 ];
 
-/* ================= STORAGE ================= */
-const ambil = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
-const taruh = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-const KUNCI_DATA = "dpmfti_data_v2"; // ganti versi bila data default diubah
-let data = ambil(KUNCI_DATA, structuredClone(DEFAULT));
-let aspirasi = ambil("dpmfti_aspirasi", []);
+let pengurus = DEFAULT_PENGURUS.slice();
+let proker = DEFAULT_PROKER.slice();
+let jumlahAspirasi = 0;
+let tersambung = false;
 
+/* ================= UTIL ================= */
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const inisial = n => n.split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase() || "?";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inisial = n => String(n||"").split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase() || "?";
+const byUrutan = (a,b) => (a.urutan||0)-(b.urutan||0) || (a.id||0)-(b.id||0);
+const anggotaGrup = g => pengurus.filter(p => p.grup === g).sort(byUrutan);
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("tampil"); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove("tampil"),2800); }
 
-/* ================= RENDER STRUKTUR ================= */
+/* ================= MUAT DATA ================= */
+async function muatData(){
+  if (!db) return;
+  const [p, k, j] = await Promise.all([
+    db.from("pengurus").select("*"),
+    db.from("proker").select("*"),
+    db.rpc("jumlah_aspirasi")
+  ]);
+  if (p.error || k.error){ console.error(p.error || k.error); tersambung = false; return; }
+  pengurus = p.data; proker = k.data; jumlahAspirasi = Number(j.data) || 0; tersambung = true;
+}
+
+/* ================= RENDER ================= */
 function renderStruktur(){
-  const [ketua, ...lain] = data.bph;
+  const [ketua, ...lain] = anggotaGrup("bph");
   const kartu = (o, utama) => `
     <div class="orang ${utama?'utama':''}">
       <div class="avatar">${esc(inisial(o.nama))}</div>
@@ -370,12 +429,14 @@ function renderStruktur(){
       <div class="nama">${esc(o.nama)}</div>
       <div class="nim">${esc(o.nim)}</div>
     </div>`;
-  $("bph").innerHTML = `
+  $("bph").innerHTML = ketua ? `
     <div class="tingkat">${kartu(ketua,true)}</div>
-    <div class="konektor"></div>
-    <div class="tingkat">${lain.map(o=>kartu(o)).join("")}</div>`;
+    ${lain.length ? `<div class="konektor"></div><div class="tingkat">${lain.map(o=>kartu(o)).join("")}</div>` : ""}`
+    : `<div class="kosong">Belum ada data BPH.</div>`;
 
-  $("komisiGrid").innerHTML = data.komisi.map(k => `
+  $("komisiGrid").innerHTML = KOMISI.map(k => {
+    const ang = anggotaGrup(k.kode);
+    return `
     <div class="komisi">
       <div class="komisi-head">
         <div class="komisi-no">${k.no}</div>
@@ -384,85 +445,208 @@ function renderStruktur(){
       <div class="komisi-body">
         <h4>Pengurus</h4>
         <div class="anggota">
-          ${k.anggota.map((a,i)=>`
+          ${ang.map((a,i)=>`
             <div class="baris-orang ${i===0?'ketua':''}">
               <div class="avatar">${esc(inisial(a.nama))}</div>
-              <div><div class="nama">${esc(a.nama)}</div><div class="jab">${esc(a.jabatan)} · ${esc(a.nim)}</div></div>
-            </div>`).join("")}
+              <div><div class="nama">${esc(a.nama)}</div><div class="jab">${esc(a.jabatan)}${a.nim ? " · " + esc(a.nim) : ""}</div></div>
+            </div>`).join("") || `<div class="kosong">Belum ada pengurus.</div>`}
         </div>
         <h4>Tugas & Fungsi</h4>
         <ul class="tugas">${k.tugas.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
       </div>
-    </div>`).join("");
-
-  $("jmlAnggota").textContent = data.bph.length + data.komisi.reduce((s,k)=>s+k.anggota.length,0);
+    </div>`;
+  }).join("");
+  $("jmlAnggota").textContent = pengurus.length;
 }
 
-/* ================= PROKER ================= */
 function renderProker(){
-  $("prokerGrid").innerHTML = PROKER.map((p,i)=>`
+  $("prokerGrid").innerHTML = proker.slice().sort(byUrutan).map((p,i)=>`
     <div class="proker">
       <div class="proker-no">${i+1}</div>
       <span class="tag">${esc(p.singkat)}</span>
-      <h4>${esc(p.judul)}</h4><p>${esc(p.desk)}</p>
+      <h4>${esc(p.judul)}</h4><p>${esc(p.deskripsi)}</p>
     </div>`).join("");
 }
 
-/* ================= ASPIRASI ================= */
-$("aTujuan").innerHTML = `<option>BPH Inti</option>` + data.komisi.map(k=>`<option>Komisi ${k.no} - ${esc(k.nama)}</option>`).join("");
-function renderAspirasi(){
-  $("jmlAspirasi").textContent = aspirasi.length;
-  $("daftarAsp").innerHTML = aspirasi.length ? aspirasi.slice().reverse().map(a=>`
-    <div class="item-asp">
-      <div class="meta"><b>${esc(a.nama)}</b><span>${esc(a.tgl)}</span></div>
-      <div class="meta"><span>→ ${esc(a.tujuan)}</span></div>
-      <p style="margin-top:6px;font-size:.9rem">${esc(a.isi)}</p>
-    </div>`).join("") : `<div class="kosong">Belum ada aspirasi. Jadilah yang pertama! 💜</div>`;
+function renderAspirasiInfo(){
+  $("jmlAspirasi").textContent = jumlahAspirasi;
+  $("jmlAspirasi2").textContent = jumlahAspirasi;
+  $("statusDb").textContent = tersambung ? "🟢 Tersambung ke database" : "⚪ Database belum tersambung — aspirasi belum dapat dikirim";
 }
-$("formAsp").addEventListener("submit", e => {
+
+function renderSemua(){ renderStruktur(); renderProker(); renderAspirasiInfo(); }
+
+/* ================= KIRIM ASPIRASI ================= */
+$("aTujuan").innerHTML = `<option>BPH Inti</option>` + KOMISI.map(k=>`<option>Komisi ${k.no} - ${esc(k.nama)}</option>`).join("");
+$("formAsp").addEventListener("submit", async e => {
   e.preventDefault();
   const isi = $("aIsi").value.trim();
   if (!isi) return;
-  aspirasi.push({ nama:$("aNama").value.trim()||"Anonim", tujuan:$("aTujuan").value, isi,
-    tgl:new Date().toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}) });
-  taruh("dpmfti_aspirasi", aspirasi);
-  e.target.reset(); renderAspirasi(); toast("Aspirasi berhasil dikirim. Terima kasih!");
+  if (!tersambung){ toast("Database belum tersambung, aspirasi belum bisa dikirim."); return; }
+  const btn = e.target.querySelector("button"); btn.disabled = true; btn.textContent = "Mengirim...";
+  const { error } = await db.from("aspirasi").insert({
+    nama: $("aNama").value.trim().slice(0,100) || "Anonim",
+    tujuan: $("aTujuan").value, isi: isi.slice(0,2000)
+  });
+  btn.disabled = false; btn.textContent = "Kirim Aspirasi";
+  if (error){ console.error(error); toast("Gagal mengirim aspirasi. Coba lagi."); return; }
+  e.target.reset(); jumlahAspirasi++; renderAspirasiInfo();
+  toast("Aspirasi berhasil dikirim. Terima kasih! 💜");
 });
 
-/* ================= EDIT PENGURUS ================= */
-function bukaEdit(){
-  const baris = (o, path) => `
-    <div class="edit-baris">
-      <span>${esc(o.jabatan)}</span>
-      <input data-p="${path}.nama" value="${esc(o.nama)}" placeholder="Nama">
-      <input data-p="${path}.nim" value="${esc(o.nim)}" placeholder="NIM">
-    </div>`;
-  let html = `<h4>BPH Inti</h4>` + data.bph.map((o,i)=>baris(o,`bph.${i}`)).join("");
-  data.komisi.forEach((k,ki)=>{
-    html += `<h4>Komisi ${k.no} — ${esc(k.nama)}</h4>` + k.anggota.map((o,i)=>baris(o,`komisi.${ki}.anggota.${i}`)).join("");
-  });
-  $("formEdit").innerHTML = html;
+/* ================= PANEL ADMIN ================= */
+let tabAdmin = "pengurus";
+let draf = [];          // salinan data yang sedang diedit
+let emailAdmin = "";
+
+async function bukaAdmin(){
   $("modal").classList.add("buka");
+  if (!db){
+    $("adminIsi").innerHTML = `<p class="info">Database belum disambungkan. Isi <b>SUPABASE_URL</b> dan <b>SUPABASE_ANON_KEY</b> di bagian atas script pada <code>index.html</code>.</p>`;
+    return;
+  }
+  const { data:{ session } } = await db.auth.getSession();
+  if (session){ emailAdmin = session.user.email; renderPanel(); } else renderLogin();
 }
-function setPath(obj, path, val){
-  const p = path.split("."); const last = p.pop();
-  p.reduce((o,k)=>o[k], obj)[last] = val;
+
+function renderLogin(){
+  $("adminIsi").innerHTML = `
+    <p class="info">Khusus pengurus DPM FTI. Masuk dengan akun admin.</p>
+    <form id="formLogin">
+      <label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="username" required>
+      <label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password" required>
+      <br><br><button class="btn btn-ungu" type="submit">Masuk</button>
+    </form>`;
+  $("formLogin").onsubmit = async e => {
+    e.preventDefault();
+    const { data, error } = await db.auth.signInWithPassword({ email:$("lEmail").value.trim(), password:$("lPass").value });
+    if (error){ toast("Login gagal: email atau password salah"); return; }
+    emailAdmin = data.user.email; renderPanel();
+  };
 }
-$("fab").onclick = bukaEdit;
+
+function renderPanel(){
+  const tabs = [["pengurus","👥 Pengurus"],["proker","📌 Program Kerja"],["aspirasi","✉️ Aspirasi"]];
+  $("adminIsi").innerHTML = `
+    <div class="admin-bar">
+      ${tabs.map(([k,l])=>`<button class="tab ${k===tabAdmin?'aktif':''}" data-tab="${k}">${l}</button>`).join("")}
+      <span class="kanan">${esc(emailAdmin)}</span>
+      <button class="btn-kecil btn-keluar" data-aksi="keluar">Keluar</button>
+    </div>
+    <div id="adminTab"></div>`;
+  if (tabAdmin === "pengurus"){ draf = structuredClone(pengurus); renderEditPengurus(); }
+  else if (tabAdmin === "proker"){ draf = structuredClone(proker).sort(byUrutan); renderEditProker(); }
+  else renderAspirasiAdmin();
+}
+
+function renderEditPengurus(){
+  $("adminTab").innerHTML = GRUP.map(g => `
+    <h4>${esc(g.label)}</h4>
+    ${draf.map((r,i)=>({r,i})).filter(x=>x.r.grup===g.kode && !x.r._hapus).sort((a,b)=>byUrutan(a.r,b.r)).map(({r,i})=>`
+      <div class="baris-edit">
+        <input data-i="${i}" data-f="jabatan" value="${esc(r.jabatan)}" placeholder="Jabatan">
+        <input data-i="${i}" data-f="nama" value="${esc(r.nama)}" placeholder="Nama">
+        <input data-i="${i}" data-f="nim" value="${esc(r.nim)}" placeholder="NIM">
+        <button class="btn-kecil btn-hapus" data-aksi="hapus" data-i="${i}" title="Hapus">✕</button>
+      </div>`).join("")}
+    <button class="btn-kecil btn-tambah" data-aksi="tambah-pengurus" data-grup="${g.kode}">+ Tambah</button>
+  `).join("") + `<div class="admin-simpan"><button class="btn btn-ungu" data-aksi="simpan-pengurus">Simpan Pengurus</button></div>`;
+}
+
+function renderEditProker(){
+  $("adminTab").innerHTML = `<h4>Urutan sesuai daftar (atas = nomor 1)</h4>` +
+    draf.map((r,i)=> r._hapus ? "" : `
+      <div class="baris-proker">
+        <input data-i="${i}" data-f="singkat" value="${esc(r.singkat)}" placeholder="Singkatan">
+        <input data-i="${i}" data-f="judul" value="${esc(r.judul)}" placeholder="Nama program kerja">
+        <button class="btn-kecil btn-hapus" data-aksi="hapus" data-i="${i}" title="Hapus">✕</button>
+        <textarea data-i="${i}" data-f="deskripsi" placeholder="Deskripsi">${esc(r.deskripsi)}</textarea>
+      </div>`).join("") +
+    `<button class="btn-kecil btn-tambah" data-aksi="tambah-proker">+ Tambah Program Kerja</button>
+     <div class="admin-simpan"><button class="btn btn-ungu" data-aksi="simpan-proker">Simpan Program Kerja</button></div>`;
+}
+
+async function renderAspirasiAdmin(){
+  $("adminTab").innerHTML = `<p class="kosong">Memuat aspirasi...</p>`;
+  const { data, error } = await db.from("aspirasi").select("*").order("created_at", { ascending:false });
+  if (error){ $("adminTab").innerHTML = `<p class="info">Gagal memuat aspirasi: ${esc(error.message)}</p>`; return; }
+  if (!data.length){ $("adminTab").innerHTML = `<p class="kosong">Belum ada aspirasi masuk.</p>`; return; }
+  $("adminTab").innerHTML = `<h4>${data.length} aspirasi</h4>` + data.map(a => `
+    <div class="asp-admin st-${a.status}">
+      <div class="meta"><b>${esc(a.nama)}</b><span>${new Date(a.created_at).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"})}</span></div>
+      <div class="meta"><span>→ ${esc(a.tujuan)}</span></div>
+      <p>${esc(a.isi)}</p>
+      <div class="aksi">
+        <select data-status="${a.id}">
+          ${["baru","diproses","selesai"].map(s=>`<option value="${s}" ${s===a.status?'selected':''}>${s[0].toUpperCase()+s.slice(1)}</option>`).join("")}
+        </select>
+        <button class="btn-kecil btn-hapus" data-aksi="hapus-aspirasi" data-id="${a.id}" title="Hapus">✕</button>
+      </div>
+    </div>`).join("");
+}
+
+/* Simpan perubahan tabel: hapus, update, dan insert */
+async function simpanTabel(tabel, kolom){
+  const hapus = draf.filter(r => r._hapus && r.id).map(r => r.id);
+  const sisa = draf.filter(r => !r._hapus);
+  // susun ulang nomor urut
+  if (tabel === "pengurus"){
+    GRUP.forEach(g => sisa.filter(r=>r.grup===g.kode).sort(byUrutan).forEach((r,i)=> r.urutan = i+1));
+  } else sisa.forEach((r,i) => r.urutan = i+1);
+  const pilih = r => Object.fromEntries(kolom.map(k => [k, (r[k] ?? "").toString().trim()]).concat([["urutan", r.urutan]]));
+  const lama = sisa.filter(r => r.id).map(r => ({ id:r.id, ...pilih(r) }));
+  const baru = sisa.filter(r => !r.id).map(pilih);
+
+  const hasil = [];
+  if (hapus.length) hasil.push(await db.from(tabel).delete().in("id", hapus));
+  if (lama.length)  hasil.push(await db.from(tabel).upsert(lama));
+  if (baru.length)  hasil.push(await db.from(tabel).insert(baru));
+  const gagal = hasil.find(h => h.error);
+  if (gagal){ console.error(gagal.error); toast("Gagal menyimpan: " + gagal.error.message); return; }
+  await muatData(); renderSemua(); renderPanel();
+  toast("Perubahan tersimpan dan langsung tampil di web ✅");
+}
+
+$("adminIsi").addEventListener("input", e => {
+  const i = e.target.dataset.i, f = e.target.dataset.f;
+  if (i !== undefined && f) draf[i][f] = e.target.value;
+});
+$("adminIsi").addEventListener("change", async e => {
+  const id = e.target.dataset.status;
+  if (!id) return;
+  const { error } = await db.from("aspirasi").update({ status:e.target.value }).eq("id", id);
+  if (error){ toast("Gagal mengubah status"); return; }
+  e.target.closest(".asp-admin").className = "asp-admin st-" + e.target.value;
+  toast("Status aspirasi diperbarui");
+});
+$("adminIsi").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.tab){ tabAdmin = b.dataset.tab; renderPanel(); return; }
+  switch (b.dataset.aksi){
+    case "keluar": await db.auth.signOut(); renderLogin(); toast("Berhasil keluar"); break;
+    case "hapus": draf[b.dataset.i]._hapus = true; tabAdmin === "pengurus" ? renderEditPengurus() : renderEditProker(); break;
+    case "tambah-pengurus":
+      draf.push({ grup:b.dataset.grup, urutan:999, jabatan:"Anggota", nama:"", nim:"" }); renderEditPengurus(); break;
+    case "tambah-proker":
+      draf.push({ urutan:999, judul:"", singkat:"", deskripsi:"" }); renderEditProker(); break;
+    case "simpan-pengurus": await simpanTabel("pengurus", ["grup","jabatan","nama","nim"]); break;
+    case "simpan-proker":
+      if (draf.some(r => !r._hapus && !String(r.judul).trim())){ toast("Nama program kerja tidak boleh kosong"); return; }
+      await simpanTabel("proker", ["judul","singkat","deskripsi"]); break;
+    case "hapus-aspirasi":
+      if (!confirm("Hapus aspirasi ini secara permanen?")) return;
+      { const { error } = await db.from("aspirasi").delete().eq("id", b.dataset.id);
+        if (error){ toast("Gagal menghapus"); return; }
+        jumlahAspirasi = Math.max(0, jumlahAspirasi-1); renderAspirasiInfo(); renderAspirasiAdmin(); toast("Aspirasi dihapus"); }
+      break;
+  }
+});
+
+$("fab").onclick = bukaAdmin;
 $("tutup").onclick = () => $("modal").classList.remove("buka");
 $("modal").onclick = e => { if (e.target.id === "modal") $("modal").classList.remove("buka"); };
-$("simpan").onclick = () => {
-  document.querySelectorAll("#formEdit input").forEach(i => setPath(data, i.dataset.p, i.value.trim() || (i.dataset.p.endsWith(".nim") ? "" : "-")));
-  taruh(KUNCI_DATA, data); renderStruktur();
-  $("modal").classList.remove("buka"); toast("Data pengurus tersimpan");
-};
-$("reset").onclick = () => {
-  if (!confirm("Kembalikan semua nama ke default?")) return;
-  data = structuredClone(DEFAULT); taruh(KUNCI_DATA, data); renderStruktur(); bukaEdit(); toast("Data dikembalikan ke default");
-};
 
 /* ================= UI LAIN ================= */
-function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("tampil"); setTimeout(()=>t.classList.remove("tampil"),2500); }
 $("burger").onclick = () => $("menu").classList.toggle("buka");
 document.querySelectorAll(".menu a").forEach(a => a.onclick = () => $("menu").classList.remove("buka"));
 const sections = ["beranda","tentang","struktur","proker","aspirasi"];
@@ -473,7 +657,8 @@ window.addEventListener("scroll", () => {
 });
 $("tahun").textContent = new Date().getFullYear();
 
-renderStruktur(); renderProker(); renderAspirasi();
+renderSemua();
+muatData().then(renderSemua);
 </script>
 </body>
 </html>
