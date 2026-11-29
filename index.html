@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DPM FTI</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -30,7 +32,10 @@
   nav{position:sticky;top:0;z-index:50;background:var(--ungu);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.15)}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
   .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.25rem;letter-spacing:.5px}
-  .logo{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--ungu);display:grid;place-items:center;font-weight:800;font-size:.85rem;border:3px solid var(--emas)}
+  .logo{display:flex;align-items:center;background:#fff;border-radius:12px;padding:3px 8px;height:54px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .logo img{height:100%;width:auto;display:block}
+  .foot-logo{background:#fff;border-radius:14px;padding:8px 12px;display:inline-block;margin-bottom:10px}
+  .foot-logo img{height:70px;width:auto;display:block}
   .menu{display:flex;gap:6px;list-style:none}
   .menu a{padding:8px 14px;border-radius:999px;font-weight:500;font-size:.92rem;transition:.2s}
   .menu a:hover,.menu a.aktif{background:rgba(255,255,255,.16)}
@@ -38,8 +43,8 @@
 
   /* HERO */
   .hero{background:
-      linear-gradient(90deg, rgba(46,13,61,.92) 0%, rgba(74,23,96,.78) 45%, rgba(102,35,130,.35) 100%),
-      url("assets/foto-periode-2026-2027.webp") center 35% / cover no-repeat,
+      linear-gradient(90deg, rgba(46,13,61,.85) 0%, rgba(74,23,96,.55) 45%, rgba(102,35,130,.12) 100%),
+      url("assets/foto-periode-2026-2027.webp") center 62% / cover no-repeat,
       var(--ungu-gelap);color:#fff;padding:90px 0 110px;position:relative;overflow:hidden}
   .hero h1,.hero p,.hero .badge{text-shadow:0 2px 12px rgba(0,0,0,.35)}
   .hero .wrap{position:relative;z-index:1}
@@ -264,7 +269,7 @@
 
 <nav>
   <div class="wrap">
-    <a href="#beranda" class="brand"><div class="logo">DPM</div>DPM FTI</a>
+    <a href="#beranda" class="brand" aria-label="DPM FTI — kembali ke beranda"><span class="logo"><img src="assets/logo-dpm-fti.png" alt="Logo DPM FTI Universitas Tarumanagara" width="640" height="396"></span></a>
     <button class="burger" id="burger" aria-label="Menu">☰</button>
     <ul class="menu" id="menu">
       <li><a href="#beranda" class="aktif">Beranda</a></li>
@@ -373,7 +378,7 @@
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div><h4>DPM FTI</h4>Dewan Perwakilan Mahasiswa<br>Fakultas Teknologi Informasi</div>
+      <div><span class="foot-logo"><img src="assets/logo-dpm-fti.png" alt="Logo DPM FTI" width="640" height="396" loading="lazy"></span><br>Dewan Perwakilan Mahasiswa<br>Fakultas Teknologi Informasi</div>
       <div><h4>Komisi</h4>Advocation &amp; Legislation · Controlling &amp; Budgeting<br>Public Relation · Development &amp; Administration</div>
       <div><h4>Kontak</h4>Sekretariat DPM FTI<br>Instagram: @dpmfti</div>
     </div>
