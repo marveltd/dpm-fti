@@ -69,3 +69,17 @@ insert into public.proker (urutan, semester, judul, singkat, ketua, wakil, sekre
   (7,'Genap','ADHOC','ADHOC','Gisella Aureliu','Windriew Aeron Siaury','Rio','Angmud','Delvyn','Akhir Mei',''),
   (8,'Genap','Studi Banding','STUBAN','Sherly Tamara','Meisa Putri Nadira','Yael Rehuellah','Nicholas Rangga Wicaksono','Jonathan & Nicholas','Menyusul (menyesuaikan dari kampus)',''),
   (9,'Genap','Forum Lembaga Mahasiswa','FORLEMA','Jessica Jeslyn Sutanto','Richard Harris Yuwono','Marvel Timothy Djajadi','Elysia Nyoman','Davina','Akhir Juli','');
+
+-- ---------- FOTO PENGURUS (file di folder assets/foto/) ----------
+update public.pengurus p set foto = 'assets/foto/' || v.f || '.jpg' from (values
+  ('Cathrine Sandrina','cathrine-sandrina'), ('Delvyn Putra','delvyn-putra'), ('Jonathan Sanjaya','jonathan-sanjaya'),
+  ('Davina Laura Liawan','davina-laura-liawan'), ('Nicholas Henry Yudhistira','nicholas-henry-yudhistira'),
+  ('Yael Rehuellah','yael-rehuellah'), ('Alexander Febrian Situmorang','alexander-febrian-situmorang'), ('Rio','rio'),
+  ('Jovano Abner','jovano-abner'), ('Marvel Timothy Djajadi','marvel-timothy-djajadi'), ('Filbert Ferdinand','filbert-ferdinand'),
+  ('Kania Saraswati Sumantri','kania-saraswati-sumantri'), ('Paulus Kassapa Sobhita S.','paulus-kassapa-sobhita'), ('Elysia Nyoman','elysia-nyoman'),
+  ('Richard Harris Yuwono','richard-harris-yuwono'), ('Meisa Putri Nadira','meisa-putri-nadira'),
+  ('Nicholas Rangga Wicaksono','nicholas-rangga-wicaksono'), ('Gisella Aureliu','gisella-aureliu'), ('Muhammad Kurnia Saputra','muhammad-kurnia-saputra'),
+  ('Jessica Jeslyn Sutanto','jessica-jeslyn-sutanto'), ('Olivia Anastasha Setiawan','olivia-anastasha-setiawan'),
+  ('Josephine Asnat','josephine-asnat'), ('Windriew Aeron Siaury','windriew-aeron-siaury'), ('Sherly Tamara','sherly-tamara'),
+  ('Lysander Jansen Salvator','lysander-jansen-salvator'), ('Chrisento Salim','chrisento-salim')
+) as v(n, f) where p.nama = v.n;
