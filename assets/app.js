@@ -103,15 +103,15 @@ const DEFAULT_PENGURUS = [
   P("k4",5,"Anggota","Sherly Tamara"), P("k4",6,"Anggota","Lysander Jansen Salvator"), P("k4",7,"Anggota","Chrisento Salim")
 ];
 const DEFAULT_PROKER = [
-  {urutan:1, semester:"Ganjil", judul:"Rapat Kerja Mahasiswa", singkat:"RAKERMA", ketua:"Delvyn", wakil:"Alexander", sekretaris:"Gisella", bendahara:"Sherly", spv:"Cathrine", tanggal:"18 September 2026", deskripsi:""},
-  {urutan:2, semester:"Ganjil", judul:"FTI Open House", singkat:"FTI OH", ketua:"Josephine", wakil:"Filbert", sekretaris:"Olivia", bendahara:"Jovano", spv:"Nicholas", tanggal:"Setelah UTS (kemungkinan 17 Oktober)", deskripsi:""},
-  {urutan:3, semester:"Ganjil", judul:"Forum Komunikasi dan Aspirasi Mahasiswa Ganjil", singkat:"FORKAM GANJIL", ketua:"Nicholas Rangga Wicaksono", wakil:"Elysia Nyoman", sekretaris:"Windriew Aeron Siaury", bendahara:"Richard Harris Yuwono", spv:"Jonathan", tanggal:"Antara 23 – 27 November 2026", deskripsi:""},
-  {urutan:4, semester:"Ganjil", judul:"Legislative Training", singkat:"LT", ketua:"Marvel Timothy Djajadi", wakil:"Yael Rehuellah", sekretaris:"Jessica Jeslyn Sutanto", bendahara:"Meisa Putri Nadira", spv:"Delvyn & Cathrine", tanggal:"Setelah UAS (13 Desember ke atas)", deskripsi:""},
-  {urutan:5, semester:"Genap", judul:"Proker Angmud (Bakti Sosial)", singkat:"PROKER ANGMUD", ketua:"", wakil:"", sekretaris:"", bendahara:"", spv:"Davina", tanggal:"Menyusul", deskripsi:""},
-  {urutan:6, semester:"Genap", judul:"Forum Komunikasi dan Aspirasi Mahasiswa Genap", singkat:"FORKAM GENAP", ketua:"Olivia", wakil:"Paulus", sekretaris:"Angmud", bendahara:"Josephine", spv:"Cathrine", tanggal:"Akhir Mei", deskripsi:""},
-  {urutan:7, semester:"Genap", judul:"ADHOC", singkat:"ADHOC", ketua:"Gisella Aureliu", wakil:"Windriew Aeron Siaury", sekretaris:"Rio", bendahara:"Angmud", spv:"Delvyn", tanggal:"Akhir Mei", deskripsi:""},
-  {urutan:8, semester:"Genap", judul:"Studi Banding", singkat:"STUBAN", ketua:"Sherly Tamara", wakil:"Meisa Putri Nadira", sekretaris:"Yael Rehuellah", bendahara:"Nicholas Rangga Wicaksono", spv:"Jonathan & Nicholas", tanggal:"Menyusul (menyesuaikan dari kampus)", deskripsi:""},
-  {urutan:9, semester:"Genap", judul:"Forum Lembaga Mahasiswa", singkat:"FORLEMA", ketua:"Jessica Jeslyn Sutanto", wakil:"Richard Harris Yuwono", sekretaris:"Marvel Timothy Djajadi", bendahara:"Elysia Nyoman", spv:"Davina", tanggal:"Akhir Juli", deskripsi:""}
+  {urutan:1, semester:"Ganjil", judul:"Rapat Kerja Mahasiswa", singkat:"RAKERMA", ketua:"Delvyn", wakil:"Alexander", sekretaris:"Gisella", bendahara:"Sherly", spv:"Cathrine", tanggal:"18 September 2026", deskripsi:"Rapat kerja seluruh lembaga kemahasiswaan FTI untuk menyusun dan mengesahkan program kerja selama satu periode, sekaligus membahas AD/ART organisasi."},
+  {urutan:2, semester:"Ganjil", judul:"FTI Open House", singkat:"FTI OH", ketua:"Josephine", wakil:"Filbert", sekretaris:"Olivia", bendahara:"Jovano", spv:"Nicholas", tanggal:"Setelah UTS (kemungkinan 17 Oktober)", deskripsi:"Ajang pengenalan lembaga dan organisasi kemahasiswaan di Fakultas Teknologi Informasi kepada mahasiswa, agar mereka mengenal wadah untuk berkembang dan berkontribusi."},
+  {urutan:3, semester:"Ganjil", judul:"Forum Komunikasi dan Aspirasi Mahasiswa Ganjil", singkat:"FORKAM GANJIL", ketua:"Nicholas Rangga Wicaksono", wakil:"Elysia Nyoman", sekretaris:"Windriew Aeron Siaury", bendahara:"Richard Harris Yuwono", spv:"Jonathan", tanggal:"Antara 23 – 27 November 2026", deskripsi:"Forum terbuka di semester ganjil bagi mahasiswa FTI untuk menyampaikan aspirasi, kritik, dan saran secara langsung kepada lembaga kemahasiswaan dan pihak fakultas."},
+  {urutan:4, semester:"Ganjil", judul:"Legislative Training", singkat:"LT", ketua:"Marvel Timothy Djajadi", wakil:"Yael Rehuellah", sekretaris:"Jessica Jeslyn Sutanto", bendahara:"Meisa Putri Nadira", spv:"Delvyn & Cathrine", tanggal:"Setelah UAS (13 Desember ke atas)", deskripsi:"Pelantikan anggota muda DPM FTI sekaligus pengenalan tugas-tugas dan program kerja DPM FTI kepada anggota baru."},
+  {urutan:5, semester:"Genap", judul:"Proker Angmud (Bakti Sosial)", singkat:"PROKER ANGMUD", ketua:"", wakil:"", sekretaris:"", bendahara:"", spv:"Davina", tanggal:"Menyusul", deskripsi:"Program kerja yang dirancang dan dijalankan oleh anggota muda DPM FTI dalam bentuk bakti sosial, sebagai wujud kepedulian kepada masyarakat."},
+  {urutan:6, semester:"Genap", judul:"Forum Komunikasi dan Aspirasi Mahasiswa Genap", singkat:"FORKAM GENAP", ketua:"Olivia", wakil:"Paulus", sekretaris:"Angmud", bendahara:"Josephine", spv:"Cathrine", tanggal:"Akhir Mei", deskripsi:"Forum aspirasi mahasiswa di semester genap untuk menampung suara mahasiswa sekaligus menyampaikan tindak lanjut aspirasi dari forum sebelumnya."},
+  {urutan:7, semester:"Genap", judul:"ADHOC", singkat:"ADHOC", ketua:"Gisella Aureliu", wakil:"Windriew Aeron Siaury", sekretaris:"Rio", bendahara:"Angmud", spv:"Delvyn", tanggal:"Akhir Mei", deskripsi:"Panitia Pemilihan Raya (Pemira) FTI untuk memilih Ketua Umum periode selanjutnya."},
+  {urutan:8, semester:"Genap", judul:"Studi Banding", singkat:"STUBAN", ketua:"Sherly Tamara", wakil:"Meisa Putri Nadira", sekretaris:"Yael Rehuellah", bendahara:"Nicholas Rangga Wicaksono", spv:"Jonathan & Nicholas", tanggal:"Menyusul (menyesuaikan dari kampus)", deskripsi:"Kunjungan ke DPM fakultas atau universitas lain untuk bertukar wawasan, pengalaman, dan praktik baik dalam menjalankan lembaga legislatif mahasiswa."},
+  {urutan:9, semester:"Genap", judul:"Forum Lembaga Mahasiswa", singkat:"FORLEMA", ketua:"Jessica Jeslyn Sutanto", wakil:"Richard Harris Yuwono", sekretaris:"Marvel Timothy Djajadi", bendahara:"Elysia Nyoman", spv:"Davina", tanggal:"Akhir Juli", deskripsi:"Forum koordinasi dan komunikasi antarlembaga kemahasiswaan FTI untuk menyelaraskan program, membahas kendala, dan mempererat hubungan antarlembaga."}
 ];
 const LABEL_SINGKAT = { ketua:"Ketua", wakil:"Wakil Ketua", sekretaris:"Sekretaris", bendahara:"Bendahara", spv:"SPV" };
 const PANITIA = [["ketua","Ketua Pelaksana"],["wakil","Wakil Ketua Pelaksana"],["sekretaris","Sekretaris"],["bendahara","Bendahara"],["spv","SPV"]];
@@ -259,8 +259,7 @@ function renderProker(){
         <span class="proker-no">${String(no).padStart(2,"0")}</span>
         <div><span class="tag">${esc(p.singkat)}</span><h4>${esc(p.judul)}</h4></div>
       </div>
-      ${p.deskripsi ? `<p>${esc(p.deskripsi)}</p>` : ""}
-      <dl class="panitia">${PANITIA.filter(([f]) => p[f]).map(([f,l]) => `<dt title="${l}">${LABEL_SINGKAT[f]}</dt><dd>${esc(p[f])}</dd>`).join("")}</dl>
+      ${p.deskripsi ? `<p class="proker-desk">${esc(p.deskripsi)}</p>` : ""}
       ${p.tanggal ? `<div class="tgl"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>${esc(p.tanggal)}</div>` : ""}
     </article>`;
   $("prokerGrid").innerHTML = ["Ganjil","Genap"].map(s => {

@@ -321,3 +321,4 @@
 .kenal-info{flex:1;display:flex;flex-direction:column;align-items:center}
 .kenal-info b{min-height:2.6em;display:flex;align-items:center;justify-content:center}
 .kenal-info span{margin-top:auto}
+.proker .proker-desk{font-size:.86rem;color:#4a4152;line-height:1.6;margin:2px 0 14px}

@@ -83,3 +83,15 @@ update public.pengurus p set foto = 'assets/foto/' || v.f || '.jpg' from (values
   ('Josephine Asnat','josephine-asnat'), ('Windriew Aeron Siaury','windriew-aeron-siaury'), ('Sherly Tamara','sherly-tamara'),
   ('Lysander Jansen Salvator','lysander-jansen-salvator'), ('Chrisento Salim','chrisento-salim')
 ) as v(n, f) where p.nama = v.n;
+-- ---------- DESKRIPSI PROGRAM KERJA ----------
+update public.proker p set deskripsi = v.d from (values
+  ('RAKERMA','Rapat kerja seluruh lembaga kemahasiswaan FTI untuk menyusun dan mengesahkan program kerja selama satu periode, sekaligus membahas AD/ART organisasi.'),
+  ('FTI OH','Ajang pengenalan lembaga dan organisasi kemahasiswaan di Fakultas Teknologi Informasi kepada mahasiswa, agar mereka mengenal wadah untuk berkembang dan berkontribusi.'),
+  ('FORKAM GANJIL','Forum terbuka di semester ganjil bagi mahasiswa FTI untuk menyampaikan aspirasi, kritik, dan saran secara langsung kepada lembaga kemahasiswaan dan pihak fakultas.'),
+  ('LT','Pelantikan anggota muda DPM FTI sekaligus pengenalan tugas-tugas dan program kerja DPM FTI kepada anggota baru.'),
+  ('PROKER ANGMUD','Program kerja yang dirancang dan dijalankan oleh anggota muda DPM FTI dalam bentuk bakti sosial, sebagai wujud kepedulian kepada masyarakat.'),
+  ('FORKAM GENAP','Forum aspirasi mahasiswa di semester genap untuk menampung suara mahasiswa sekaligus menyampaikan tindak lanjut aspirasi dari forum sebelumnya.'),
+  ('ADHOC','Panitia Pemilihan Raya (Pemira) FTI untuk memilih Ketua Umum periode selanjutnya.'),
+  ('STUBAN','Kunjungan ke DPM fakultas atau universitas lain untuk bertukar wawasan, pengalaman, dan praktik baik dalam menjalankan lembaga legislatif mahasiswa.'),
+  ('FORLEMA','Forum koordinasi dan komunikasi antarlembaga kemahasiswaan FTI untuk menyelaraskan program, membahas kendala, dan mempererat hubungan antarlembaga.')
+) as v(s, d) where p.singkat = v.s;
