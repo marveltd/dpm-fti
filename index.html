@@ -90,7 +90,10 @@
   .bph-box{background:#fff;border-radius:22px;padding:34px 24px;box-shadow:var(--bayangan);margin-bottom:40px;border-top:6px solid var(--ungu)}
   .bph-box > h3{text-align:center;color:var(--ungu-gelap);margin-bottom:6px;font-size:1.3rem}
   .bph-box > p{text-align:center;color:var(--abu);margin-bottom:26px;font-size:.92rem}
-  .orang{width:clamp(140px, calc((100% - 60px) / 4), 190px);text-align:center;background:#fff;border-radius:var(--radius);padding:20px 14px;border:1px solid #eadcf1;transition:.25s}
+  .orang{width:clamp(140px, calc((100% - 60px) / 4), 190px);text-align:center;background:#fff;border-radius:var(--radius);padding:20px 12px 16px;border:1px solid #eadcf1;transition:.25s;display:flex;flex-direction:column;align-items:center}
+  .orang .jabatan{white-space:nowrap}
+  .orang .nama{min-height:2.7em;display:flex;align-items:center;justify-content:center;line-height:1.35}
+  .orang .lihat{margin-top:auto;padding-top:6px}
   .orang:hover{transform:translateY(-4px);box-shadow:var(--bayangan)}
   .avatar{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-weight:700;font-size:1.5rem;color:#fff;background:linear-gradient(135deg,var(--ungu),var(--ungu-muda));border:4px solid var(--ungu-pucat);overflow:hidden}
   .avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transform:scale(1.45);transform-origin:50% 22%}
@@ -103,14 +106,18 @@
   .orang.utama .avatar{background:#fff;color:var(--ungu)}
   .konektor{width:3px;height:30px;background:var(--ungu);margin:0 auto}
 
-  .komisi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-  .komisi{background:#fff;border-radius:22px;overflow:hidden;box-shadow:var(--bayangan);display:flex;flex-direction:column}
-  .komisi-head{background:linear-gradient(135deg,var(--ungu),var(--ungu-muda));color:#fff;padding:22px 24px;display:flex;gap:16px;align-items:center}
+  .komisi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 24px}
+  /* setiap kartu komisi berbagi baris dengan kartu di sebelahnya (subgrid) supaya header & tiap bagian sejajar */
+  .komisi{background:#fff;border-radius:22px;overflow:hidden;box-shadow:var(--bayangan);display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:0;margin-bottom:24px}
+  .komisi-head{background:linear-gradient(135deg,var(--ungu),var(--ungu-muda));color:#fff;padding:20px 24px;display:flex;gap:16px;align-items:center;min-height:96px}
   .komisi-no{width:54px;height:54px;flex:none;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-weight:800;font-size:1.4rem}
-  .komisi-head h3{font-size:1.1rem;line-height:1.3}
+  .komisi-head h3{font-size:1.05rem;line-height:1.3}
+  .komisi-head h3 span{display:block}
   .komisi-head small{opacity:.85}
-  .komisi-body{padding:22px 24px;flex:1}
-  .komisi-body h4{font-size:.85rem;color:var(--ungu);text-transform:uppercase;letter-spacing:1px;margin:4px 0 10px}
+  .kb{padding:0 24px}
+  .kb-pengertian{padding-top:22px}
+  .kb-program{padding-bottom:24px}
+  .kb h4{font-size:.85rem;color:var(--ungu);text-transform:uppercase;letter-spacing:1px;margin:4px 0 10px}
   .anggota{display:grid;gap:10px;margin-bottom:18px}
   .baris-orang{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:#faf6fc}
   .baris-orang .avatar{width:42px;height:42px;font-size:.9rem;margin:0;border-width:2px}
@@ -125,12 +132,14 @@
   .tab-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:30px}
   .tab{padding:10px 20px;border-radius:999px;border:2px solid var(--ungu);background:#fff;color:var(--ungu);font-weight:600;cursor:pointer;font-family:inherit;font-size:.88rem}
   .tab.aktif{background:var(--ungu);color:#fff}
-  .proker-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .proker{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--bayangan);border-left:5px solid var(--ungu);position:relative}
-  .proker-no{width:44px;height:44px;border-radius:12px;background:var(--ungu);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.2rem;margin-bottom:12px}
-  .proker .tag{font-size:.72rem;font-weight:600;color:var(--ungu-muda);text-transform:uppercase;letter-spacing:1px}
-  .proker h4{color:var(--ungu-gelap);margin:6px 0 8px}
-  .proker p{font-size:.88rem;color:var(--abu)}
+  .proker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+  .proker{background:#fff;border-radius:16px;padding:18px 18px 16px;border:1px solid #ece3f1;box-shadow:0 4px 14px rgba(102,35,130,.07);display:flex;flex-direction:column;transition:border-color .2s, box-shadow .2s, transform .2s}
+  .proker:hover{border-color:var(--ungu-muda);box-shadow:0 10px 24px rgba(102,35,130,.14);transform:translateY(-3px)}
+  .proker-head{display:flex;gap:12px;align-items:flex-start;padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid #f0e8f4}
+  .proker-no{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ungu-pucat);color:var(--ungu);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+  .proker .tag{font-size:.68rem;font-weight:700;color:var(--ungu-muda);letter-spacing:1px;text-transform:uppercase}
+  .proker h4{color:var(--ungu-gelap);font-size:.95rem;line-height:1.3;margin-top:2px}
+  .proker p{font-size:.85rem;color:var(--abu);margin-bottom:8px}
   .status{display:inline-block;margin-top:12px;font-size:.75rem;padding:3px 12px;border-radius:999px;font-weight:600}
   .s-selesai{background:#e3f6ea;color:#1d7a43}
   .s-berjalan{background:#fff4d6;color:#9a6a00}
@@ -152,10 +161,19 @@
   .kosong{color:var(--abu);text-align:center;padding:30px 0}
 
   /* FOOTER */
-  footer{background:var(--ungu-gelap);color:#d9c7e3;padding:40px 0 24px;font-size:.9rem}
-  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:24px}
-  footer h4{color:#fff;margin-bottom:8px}
-  .copy{text-align:center;border-top:1px solid rgba(255,255,255,.1);padding-top:18px;font-size:.8rem}
+  footer{background:var(--ungu-gelap);color:#d9c7e3;padding:48px 0 24px;font-size:.9rem}
+  .foot{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .foot-nama{margin:4px 0 30px;line-height:1.6}
+  footer h4{color:#fff;margin-bottom:12px;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;opacity:.9}
+  .foot-komisi{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:30px}
+  .foot-komisi a{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-size:.85rem;transition:background .2s}
+  .foot-komisi a:hover{background:rgba(255,255,255,.18)}
+  .foot-komisi b{width:24px;height:24px;border-radius:50%;background:var(--emas);color:var(--ungu-gelap);display:grid;place-items:center;font-size:.75rem}
+  .sosmed{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:30px}
+  .sosmed a{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;transition:background .2s, transform .2s}
+  .sosmed a:hover,.sosmed a:focus-visible{background:var(--emas);color:var(--ungu-gelap);transform:translateY(-3px);outline:none}
+  .sosmed .ik{width:22px;height:22px}
+  .copy{width:100%;text-align:center;border-top:1px solid rgba(255,255,255,.1);padding-top:18px;font-size:.8rem}
 
   /* MODAL EDIT */
   .fab{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--emas);color:var(--ungu-gelap);border:0;font-size:1.4rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
@@ -228,10 +246,17 @@
   .semester{color:var(--ungu-gelap);font-size:1.25rem;margin:10px 0 16px;display:flex;align-items:center;gap:12px}
   .semester::after{content:"";flex:1;height:2px;background:#e6d9ee}
   #prokerGrid .proker-grid{margin-bottom:34px}
-  .panitia{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.82rem;margin-top:10px}
+  .panitia{display:grid;grid-template-columns:76px 1fr;gap:7px 10px;font-size:.8rem;margin-bottom:12px;line-height:1.35}
   .panitia dt{color:var(--abu)}
   .panitia dd{font-weight:600;color:var(--teks)}
-  .tgl{margin-top:12px;display:inline-block;background:var(--ungu-pucat);color:var(--ungu);font-size:.78rem;font-weight:600;padding:4px 12px;border-radius:999px}
+  .tgl{margin-top:auto;display:flex;align-items:center;gap:8px;color:var(--ungu);font-size:.78rem;font-weight:600;padding-top:10px;border-top:1px dashed #e6d9ee}
+  .tgl .ik{width:16px;height:16px;flex:none}
+
+  /* IKON GARIS (pengganti emoji) */
+  .ik{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.15em}
+  .fab .ik{width:24px;height:24px}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#bbb;margin-right:6px;vertical-align:1px}
+  .dot.on{background:#2fa35a;box-shadow:0 0 0 3px rgba(47,163,90,.18)}
   .proker-detail{grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
   .proker-detail input,.proker-detail select{padding:7px 9px;font-size:.8rem}
 
@@ -324,7 +349,7 @@
 
 <div class="wrap">
   <div class="statistik">
-    <div class="stat"><b>1</b><small>Badan Pengurus Harian</small></div>
+    <div class="stat"><b>1</b><small>BPHI</small></div>
     <div class="stat"><b>4</b><small>Komisi</small></div>
     <div class="stat"><b id="jmlAnggota">0</b><small>Total Pengurus</small></div>
     <div class="stat"><b id="jmlAspirasi">0</b><small>Aspirasi Masuk</small></div>
@@ -336,11 +361,11 @@
     <div class="judul"><small>Tentang Kami</small><h2>Visi &amp; Misi</h2><div class="garis"></div></div>
     <div class="visi-misi">
       <div class="kartu ungu">
-        <h3>🎯 Visi</h3>
+        <h3><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Visi</h3>
         <p>Menjadikan DPM FTI sebagai lembaga legislatif mahasiswa yang aspiratif, transparan, dan profesional dalam mewujudkan kehidupan berorganisasi yang sehat di Fakultas Teknologi Informasi.</p>
       </div>
       <div class="kartu">
-        <h3>🚀 Misi</h3>
+        <h3><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>Misi</h3>
         <ol>
           <li>Menampung dan menindaklanjuti aspirasi mahasiswa FTI secara aktif.</li>
           <li>Menyusun dan mengesahkan produk hukum organisasi kemahasiswaan.</li>
@@ -358,7 +383,7 @@
     <div class="judul"><small>Susunan Kepemimpinan</small><h2>Struktur Organisasi</h2><div class="garis"></div></div>
 
     <div class="bph-box">
-      <h3>Badan Pengurus Harian (BPH) Inti</h3>
+      <h3>BPHI</h3>
       <p>Pimpinan tertinggi DPM FTI yang mengoordinasikan seluruh komisi.</p>
       <div id="bph"></div>
     </div>
@@ -369,7 +394,7 @@
 
 <section id="kenalan">
   <div class="wrap">
-    <div class="judul"><small>Pengurus DPM FTI 2026/2027</small><h2>Kenalan Yuk! 👋</h2><div class="garis"></div>
+    <div class="judul"><small>Pengurus DPM FTI 2026/2027</small><h2>Kenalan Yuk!</h2><div class="garis"></div>
       <p class="judul-sub">Ini wajah-wajah di balik DPM FTI. Klik fotonya untuk melihat biodata lengkap.</p></div>
     <div class="tab-bar" id="kenalanTab" role="tablist" aria-label="Filter pengurus"></div>
     <div id="kenalanGrid"></div>
@@ -388,7 +413,7 @@
     <div class="judul"><small>Suara Mahasiswa</small><h2>Kotak Aspirasi</h2><div class="garis"></div></div>
     <div class="aspirasi-grid">
       <div class="kartu">
-        <h3>✉️ Kirim Aspirasi</h3>
+        <h3><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Kirim Aspirasi</h3>
         <form id="formAsp">
           <label for="aNama">Nama (boleh dikosongkan / anonim)</label>
           <input id="aNama" placeholder="Anonim">
@@ -401,7 +426,7 @@
         </form>
       </div>
       <div class="kartu">
-        <h3>🔒 Aspirasimu Aman</h3>
+        <h3><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Aspirasimu Aman</h3>
         <p style="color:var(--abu);font-size:.92rem">Setiap aspirasi tersimpan di database DPM FTI dan <b>hanya dapat dibaca oleh pengurus</b>. Kamu boleh mengirim tanpa nama.</p>
         <div class="asp-angka"><b id="jmlAspirasi2">0</b><span>aspirasi sudah diterima</span></div>
         <ol class="alur">
@@ -416,17 +441,26 @@
 </section>
 
 <footer>
-  <div class="wrap">
-    <div class="foot">
-      <div><span class="foot-logo"><img src="assets/logo-dpm-fti.png" alt="Logo DPM FTI" width="640" height="396" loading="lazy"><span class="logo-sep" aria-hidden="true"></span><img src="assets/logo-untar-fti.png" alt="Logo Fakultas Teknologi Informasi UNTAR" width="640" height="259" loading="lazy"></span><br>Dewan Perwakilan Mahasiswa<br>Fakultas Teknologi Informasi</div>
-      <div><h4>Komisi</h4>Advocation &amp; Legislation · Controlling &amp; Budgeting<br>Public Relation · Development &amp; Administration</div>
-      <div><h4>Kontak</h4>Sekretariat DPM FTI<br>Instagram: @dpmfti</div>
-    </div>
+  <div class="wrap foot">
+    <span class="foot-logo"><img src="assets/logo-dpm-fti.png" alt="Logo DPM FTI" width="640" height="396" loading="lazy"><span class="logo-sep" aria-hidden="true"></span><img src="assets/logo-untar-fti.png" alt="Logo Fakultas Teknologi Informasi UNTAR" width="640" height="259" loading="lazy"></span>
+    <p class="foot-nama">Dewan Perwakilan Mahasiswa<br>Fakultas Teknologi Informasi · Universitas Tarumanagara</p>
+
+    <h4>Komisi</h4>
+    <ul class="foot-komisi">
+      <li><a href="#struktur"><b>1</b>Advocation and Legislation</a></li>
+      <li><a href="#struktur"><b>2</b>Controlling and Budgeting</a></li>
+      <li><a href="#struktur"><b>3</b>Public Relation</a></li>
+      <li><a href="#struktur"><b>4</b>Development and Administration</a></li>
+    </ul>
+
+    <h4>Ikuti &amp; Hubungi Kami</h4>
+    <div class="sosmed" id="sosmed"></div>
+
     <div class="copy">© <span id="tahun"></span> DPM FTI · Aspiratif · Transparan · Profesional</div>
   </div>
 </footer>
 
-<button class="fab" id="fab" title="Panel admin" aria-label="Panel admin">✏️</button>
+<button class="fab" id="fab" title="Panel admin" aria-label="Panel admin"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
 
 <div class="modal" id="modal">
   <div class="modal-isi">
@@ -503,7 +537,7 @@ const KOMISI = [
       "Penanggung jawab atas peminjaman barang"
     ] }
 ];
-const GRUP = [{kode:"bph", label:"BPH Inti"}, ...KOMISI.map(k => ({kode:k.kode, label:`Komisi ${k.no} — ${k.nama}`}))];
+const GRUP = [{kode:"bph", label:"BPHI"}, ...KOMISI.map(k => ({kode:k.kode, label:`Komisi ${k.no} — ${k.nama}`}))];
 
 /* Data bawaan: tampil bila database belum tersambung / gagal dimuat */
 const NIM = {
@@ -561,6 +595,7 @@ const DEFAULT_PROKER = [
   {urutan:8, semester:"Genap", judul:"Studi Banding", singkat:"STUBAN", ketua:"Sherly Tamara", wakil:"Meisa Putri Nadira", sekretaris:"Yael Rehuellah", bendahara:"Nicholas Rangga Wicaksono", spv:"Jonathan & Nicholas", tanggal:"Menyusul (menyesuaikan dari kampus)", deskripsi:""},
   {urutan:9, semester:"Genap", judul:"Forum Lembaga Mahasiswa", singkat:"FORLEMA", ketua:"Jessica Jeslyn Sutanto", wakil:"Richard Harris Yuwono", sekretaris:"Marvel Timothy Djajadi", bendahara:"Elysia Nyoman", spv:"Davina", tanggal:"Akhir Juli", deskripsi:""}
 ];
+const LABEL_SINGKAT = { ketua:"Ketua", wakil:"Wakil Ketua", sekretaris:"Sekretaris", bendahara:"Bendahara", spv:"SPV" };
 const PANITIA = [["ketua","Ketua Pelaksana"],["wakil","Wakil Ketua Pelaksana"],["sekretaris","Sekretaris"],["bendahara","Bendahara"],["spv","SPV"]];
 
 let pengurus = DEFAULT_PENGURUS.slice();
@@ -595,7 +630,7 @@ const amanURL = u => { const s = String(u||"").trim(); return (/^https:\/\//i.te
 const avatarHTML = o => amanURL(o.foto)
   ? `<div class="avatar"><img src="${esc(amanURL(o.foto))}" alt="" loading="lazy"></div>`
   : `<div class="avatar">${esc(inisial(o.nama))}</div>`;
-const labelGrup = g => g === "bph" ? "BPH Inti" : `Komisi ${KOMISI.find(k=>k.kode===g)?.no ?? ""} — ${KOMISI.find(k=>k.kode===g)?.nama ?? ""}`;
+const labelGrup = g => g === "bph" ? "BPHI" : `Komisi ${KOMISI.find(k=>k.kode===g)?.no ?? ""} — ${KOMISI.find(k=>k.kode===g)?.nama ?? ""}`;
 
 function bukaBiodata(nama){
   const baris = pengurus.filter(p => p.nama === nama).sort((a,b) => GRUP.findIndex(g=>g.kode===a.grup) - GRUP.findIndex(g=>g.kode===b.grup));
@@ -630,7 +665,7 @@ function renderKenalan(){
     const semua = anggotaGrup(g.kode);
     const tim = g.kode === "bph" ? semua : semua.filter(a => !/^PIC/i.test(a.jabatan));
     const pic = g.kode === "bph" ? [] : semua.filter(a => /^PIC/i.test(a.jabatan));
-    const judul = g.kode === "bph" ? "Badan Pengurus Harian Inti" : g.label;
+    const judul = g.label;
     return `
       <div class="kenal-grup">
         <h3 class="semester">${esc(judul)}</h3>
@@ -656,7 +691,7 @@ function renderStruktur(){
   $("bph").innerHTML = ketua ? `
     <div class="tingkat">${kartu(ketua,true)}</div>
     ${lain.length ? `<div class="konektor"></div><div class="tingkat">${lain.map(o=>kartu(o)).join("")}</div>` : ""}`
-    : `<div class="kosong">Belum ada data BPH.</div>`;
+    : `<div class="kosong">Belum ada data BPHI.</div>`;
 
   $("komisiGrid").innerHTML = KOMISI.map(k => {
     const ang = anggotaGrup(k.kode);
@@ -666,12 +701,16 @@ function renderStruktur(){
     <div class="komisi">
       <div class="komisi-head">
         <div class="komisi-no">${k.no}</div>
-        <div><h3>Komisi ${k.no} — ${esc(k.nama)}</h3><small>${esc(k.sub)}</small></div>
+        <div><h3>Komisi ${k.no}<span>${esc(k.nama)}</span></h3><small>${esc(k.sub)}</small></div>
       </div>
-      <div class="komisi-body">
+      <div class="kb kb-pengertian">
         <h4>Pengertian & Kewajiban</h4>
         <p class="pengertian">${esc(k.pengertian)}</p>
+      </div>
+      <div class="kb kb-pic">
         ${pic.length ? `<h4>PIC Komisi</h4><div class="pic">${pic.map(a=>`<button type="button" data-nama="${esc(a.nama)}" aria-label="Lihat biodata ${esc(a.nama)}">${esc(a.nama)}</button>`).join("")}</div>` : ""}
+      </div>
+      <div class="kb kb-tim">
         <h4>Pengurus Komisi</h4>
         <div class="anggota">
           ${tim.map(a=>`
@@ -681,6 +720,8 @@ function renderStruktur(){
               <span class="panah">›</span>
             </button>`).join("") || `<div class="kosong">Belum ada pengurus.</div>`}
         </div>
+      </div>
+      <div class="kb kb-program">
         <h4>Program Harian Komisi</h4>
         <ul class="tugas">${k.program.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
       </div>
@@ -692,14 +733,15 @@ function renderStruktur(){
 function renderProker(){
   const urut = proker.slice().sort(byUrutan);
   const kartu = (p, no) => `
-    <div class="proker">
-      <div class="proker-no">${no}</div>
-      <span class="tag">${esc(p.singkat)}</span>
-      <h4>${esc(p.judul)}</h4>
+    <article class="proker">
+      <div class="proker-head">
+        <span class="proker-no">${String(no).padStart(2,"0")}</span>
+        <div><span class="tag">${esc(p.singkat)}</span><h4>${esc(p.judul)}</h4></div>
+      </div>
       ${p.deskripsi ? `<p>${esc(p.deskripsi)}</p>` : ""}
-      <dl class="panitia">${PANITIA.filter(([f]) => p[f]).map(([f,l]) => `<dt>${l}</dt><dd>${esc(p[f])}</dd>`).join("")}</dl>
-      ${p.tanggal ? `<div class="tgl">📅 ${esc(p.tanggal)}</div>` : ""}
-    </div>`;
+      <dl class="panitia">${PANITIA.filter(([f]) => p[f]).map(([f,l]) => `<dt title="${l}">${LABEL_SINGKAT[f]}</dt><dd>${esc(p[f])}</dd>`).join("")}</dl>
+      ${p.tanggal ? `<div class="tgl"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>${esc(p.tanggal)}</div>` : ""}
+    </article>`;
   $("prokerGrid").innerHTML = ["Ganjil","Genap"].map(s => {
     const isi = urut.map((p,i) => ({p, no:i+1})).filter(x => (x.p.semester || "Ganjil") === s);
     return isi.length ? `<h3 class="semester">Semester ${s}</h3><div class="proker-grid">${isi.map(x => kartu(x.p, x.no)).join("")}</div>` : "";
@@ -709,13 +751,13 @@ function renderProker(){
 function renderAspirasiInfo(){
   $("jmlAspirasi").textContent = jumlahAspirasi;
   $("jmlAspirasi2").textContent = jumlahAspirasi;
-  $("statusDb").textContent = tersambung ? "🟢 Tersambung ke database" : "⚪ Database belum tersambung — aspirasi belum dapat dikirim";
+  $("statusDb").innerHTML = tersambung ? `<span class="dot on"></span>Tersambung ke database` : `<span class="dot"></span>Database belum tersambung — aspirasi belum dapat dikirim`;
 }
 
 function renderSemua(){ renderStruktur(); renderKenalan(); renderProker(); renderAspirasiInfo(); }
 
 /* ================= KIRIM ASPIRASI ================= */
-$("aTujuan").innerHTML = `<option>BPH Inti</option>` + KOMISI.map(k=>`<option>Komisi ${k.no} - ${esc(k.nama)}</option>`).join("");
+$("aTujuan").innerHTML = `<option>BPHI</option>` + KOMISI.map(k=>`<option>Komisi ${k.no} - ${esc(k.nama)}</option>`).join("");
 $("formAsp").addEventListener("submit", async e => {
   e.preventDefault();
   const isi = $("aIsi").value.trim();
@@ -729,7 +771,7 @@ $("formAsp").addEventListener("submit", async e => {
   btn.disabled = false; btn.textContent = "Kirim Aspirasi";
   if (error){ console.error(error); toast("Gagal mengirim aspirasi. Coba lagi."); return; }
   e.target.reset(); jumlahAspirasi++; renderAspirasiInfo();
-  toast("Aspirasi berhasil dikirim. Terima kasih! 💜");
+  toast("Aspirasi berhasil dikirim. Terima kasih!");
 });
 
 /* ================= PANEL ADMIN ================= */
@@ -764,7 +806,7 @@ function renderLogin(){
 }
 
 function renderPanel(){
-  const tabs = [["pengurus","👥 Pengurus"],["proker","📌 Program Kerja"],["aspirasi","✉️ Aspirasi"]];
+  const tabs = [["pengurus","Pengurus"],["proker","Program Kerja"],["aspirasi","Aspirasi"]];
   $("adminIsi").innerHTML = `
     <div class="admin-bar">
       ${tabs.map(([k,l])=>`<button class="tab ${k===tabAdmin?'aktif':''}" data-tab="${k}">${l}</button>`).join("")}
@@ -848,7 +890,7 @@ async function simpanTabel(tabel, kolom){
   const gagal = hasil.find(h => h.error);
   if (gagal){ console.error(gagal.error); toast("Gagal menyimpan: " + gagal.error.message); return; }
   await muatData(); renderSemua(); renderPanel();
-  toast("Perubahan tersimpan dan langsung tampil di web ✅");
+  toast("Perubahan tersimpan dan langsung tampil di web");
 }
 
 $("adminIsi").addEventListener("input", e => {
@@ -889,6 +931,25 @@ $("adminIsi").addEventListener("click", async e => {
 $("fab").onclick = bukaAdmin;
 $("tutup").onclick = () => $("modal").classList.remove("buka");
 $("modal").onclick = e => { if (e.target.id === "modal") $("modal").classList.remove("buka"); };
+
+/* ================= MEDIA SOSIAL (footer) =================
+   Isi url akun resmi DPM FTI. Baris dengan url kosong tidak ditampilkan. */
+const SOSMED = [
+  { nama:"Instagram", url:"https://www.instagram.com/dpmfti/", ikon:"instagram" },
+  { nama:"TikTok",    url:"", ikon:"tiktok" },
+  { nama:"LINE",      url:"", ikon:"line" },
+  { nama:"YouTube",   url:"", ikon:"youtube" },
+  { nama:"Email",     url:"", ikon:"email" }   // contoh: "mailto:dpmfti@contoh.ac.id"
+];
+const IKON = {
+  instagram:`<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>`,
+  tiktok:`<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.6 2.4 4.4 5 4.5"/>`,
+  line:`<path d="M12 4C7 4 3 7.1 3 11c0 3.4 3.1 6.3 7.3 6.9L10 21l4.2-3.2C18 17 21 14.3 21 11c0-3.9-4-7-9-7Z"/>`,
+  youtube:`<rect x="2" y="6" width="20" height="12" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>`,
+  email:`<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>`
+};
+$("sosmed").innerHTML = SOSMED.filter(s => /^(https:\/\/|mailto:)/.test(s.url)).map(s =>
+  `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.nama)} DPM FTI" title="${esc(s.nama)}"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true">${IKON[s.ikon]}</svg></a>`).join("");
 
 /* ================= UI LAIN ================= */
 $("burger").onclick = () => $("menu").classList.toggle("buka");
