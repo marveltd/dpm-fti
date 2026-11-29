@@ -378,16 +378,16 @@ const KOMISI = [
     pengertian:"Komisi yang memegang dan menjalankan 3 dari 5 fungsi DPM, yaitu Legislasi, Advokasi, dan Aspirasi.",
     program:[
       "Ruang Aspirasi Mahasiswa (RAM), laporan bulanan hasil RAM melalui medsos, melanjutkan dan mengembangkan TETAMA",
-      "Lost and Found (perbarui sistem)",
-      "Pembahasan dan pembaruan AD/ART (diutamakan sebelum RAKERMA)",
-      "Draft Internal (diselesaikan periode ini, perubahan disesuaikan dengan periode ini)",
+      "Lost and Found",
+      "Pembahasan dan pembaruan AD/ART",
+      "Draft Internal",
       "Konten legislatif kolaborasi dengan DPM Untar"
     ] },
   { no:2, kode:"k2", nama:"Controlling and Budgeting", sub:"Budgeting · Controlling",
     pengertian:"Komisi yang memegang dan menjalankan 2 dari 5 fungsi DPM, yaitu Budgeting dan Controlling. Berkewajiban mengawasi dan mempertanyakan seluruh kegiatan dan juga anggaran yang dipakai yang dijalankan oleh Badan Eksekutif dan perluasannya (UKMF).",
     program:[
       "Membuat acuan Proposal dan LPJ untuk seluruh lembaga",
-      "Mengadakan sosialisasi pembuatan Proposal dan LPJ (wajib dilakukan di awal periode)",
+      "Mengadakan sosialisasi pembuatan Proposal dan LPJ",
       "Memperbarui acuan apabila ada pembaruan terbaru dari LEMAWA",
       "Memeriksa keseluruhan Proposal dan LPJ dari setiap proker di lingkup FTI",
       "Menjadwalkan dan melakukan Rapat Dengar Pendapat (RDP) dan controlling",
@@ -407,13 +407,13 @@ const KOMISI = [
   { no:4, kode:"k4", nama:"Development and Administration", sub:"Inventaris · Kesekretariatan",
     pengertian:"Komisi yang bertanggung jawab atas seluruh inventaris dan kesekretariatan DPM FTI. Secara berkala mengadakan bonding dan/atau pelatihan untuk internal DPM FTI. Menjadwalkan kunjungan ke fakultas lain di lingkup Untar.",
     program:[
-      "Mengadakan bonding untuk DPM FTI sendiri (termasuk Welcoming Party untuk angmud dan Farewell Party)",
+      "Mengadakan bonding untuk DPM FTI sendiri",
       "Mengatur jadwal kunjungan ke DPM fakultas lain",
       "Menerima dan menyimpan surat-surat yang masuk ke DPM FTI",
       "Menyimpan Proposal dan LPJ proker 1 periode dalam sebuah folder",
       "Mengatur jadwal piket harian dan menjadi PIC setiap harinya",
       "Bertanggung jawab atas pembelian barang-barang penunjang sekretariat",
-      "Penanggung jawab atas peminjaman barang (HT, dll.)"
+      "Penanggung jawab atas peminjaman barang"
     ] }
 ];
 const GRUP = [{kode:"bph", label:"BPH Inti"}, ...KOMISI.map(k => ({kode:k.kode, label:`Komisi ${k.no} — ${k.nama}`}))];
@@ -440,15 +440,15 @@ const DEFAULT_PENGURUS = [
   P("k4",5,"Anggota","Sherly Tamara"), P("k4",6,"Anggota","Lysander Jansen"), P("k4",7,"Anggota","Salvator Chrisento Salim")
 ];
 const DEFAULT_PROKER = [
-  {urutan:1, semester:"Ganjil", judul:"Rapat Kerja Mahasiswa", singkat:"RAKERMA", ketua:"Delvyn", wakil:"Alexander", sekretaris:"Gisella", bendahara:"Sherly", spv:"Cathrine", tanggal:"16 – 18 September", deskripsi:""},
-  {urutan:2, semester:"Ganjil", judul:"FTI Open House", singkat:"FTI OH", ketua:"Josephine", wakil:"Filbert", sekretaris:"", bendahara:"", spv:"Nicholas", tanggal:"Setelah UTS (13+ Oktober)", deskripsi:""},
-  {urutan:3, semester:"Ganjil", judul:"Forum Komunikasi dan Aspirasi Mahasiswa Ganjil", singkat:"FORKAM GANJIL", ketua:"Rangga", wakil:"Elysia", sekretaris:"", bendahara:"", spv:"Jonathan", tanggal:"23 – 27 November", deskripsi:""},
-  {urutan:4, semester:"Ganjil", judul:"Legislative Training", singkat:"LT", ketua:"Marvel", wakil:"Yael", sekretaris:"", bendahara:"", spv:"Delvyn & Cathrine", tanggal:"Setelah UAS (13 – 20 Desember)", deskripsi:""},
-  {urutan:5, semester:"Genap", judul:"Proker Angmud (Bakti Sosial)", singkat:"PROKER ANGMUD", ketua:"", wakil:"", sekretaris:"", bendahara:"", spv:"Davina", tanggal:"", deskripsi:""},
-  {urutan:6, semester:"Genap", judul:"Forum Komunikasi dan Aspirasi Mahasiswa Genap", singkat:"FORKAM GENAP", ketua:"Olivia", wakil:"Paulus", sekretaris:"", bendahara:"", spv:"Cathrine", tanggal:"Akhir Mei", deskripsi:""},
-  {urutan:7, semester:"Genap", judul:"ADHOC", singkat:"ADHOC", ketua:"Gisella", wakil:"Windriew", sekretaris:"", bendahara:"", spv:"Delvyn", tanggal:"Akhir Mei", deskripsi:""},
-  {urutan:8, semester:"Genap", judul:"Studi Banding", singkat:"STUBAN", ketua:"Sherly", wakil:"Nadira", sekretaris:"", bendahara:"", spv:"Jonathan & Nicholas", tanggal:"Menyusul", deskripsi:""},
-  {urutan:9, semester:"Genap", judul:"Forum Lembaga Mahasiswa", singkat:"FORLEMA", ketua:"Jessica", wakil:"Richard", sekretaris:"", bendahara:"", spv:"Davina", tanggal:"Akhir Juli", deskripsi:""}
+  {urutan:1, semester:"Ganjil", judul:"Rapat Kerja Mahasiswa", singkat:"RAKERMA", ketua:"Delvyn", wakil:"Alexander", sekretaris:"Gisella", bendahara:"Sherly", spv:"Cathrine", tanggal:"18 September 2026", deskripsi:""},
+  {urutan:2, semester:"Ganjil", judul:"FTI Open House", singkat:"FTI OH", ketua:"Josephine", wakil:"Filbert", sekretaris:"Olivia", bendahara:"Jovano", spv:"Nicholas", tanggal:"Setelah UTS (kemungkinan 17 Oktober)", deskripsi:""},
+  {urutan:3, semester:"Ganjil", judul:"Forum Komunikasi dan Aspirasi Mahasiswa Ganjil", singkat:"FORKAM GANJIL", ketua:"Nicholas Rangga Wicaksono", wakil:"Elysia Nyoman", sekretaris:"Windriew Aeron Siaury", bendahara:"Richard Harris Yuwono", spv:"Jonathan", tanggal:"Antara 23 – 27 November 2026", deskripsi:""},
+  {urutan:4, semester:"Ganjil", judul:"Legislative Training", singkat:"LT", ketua:"Marvel Timothy Djajadi", wakil:"Yael Rehuellah", sekretaris:"Jessica Jeslyn Sutanto", bendahara:"Meisa Putri Nadira", spv:"Delvyn & Cathrine", tanggal:"Setelah UAS (13 Desember ke atas)", deskripsi:""},
+  {urutan:5, semester:"Genap", judul:"Proker Angmud (Bakti Sosial)", singkat:"PROKER ANGMUD", ketua:"", wakil:"", sekretaris:"", bendahara:"", spv:"Davina", tanggal:"Menyusul", deskripsi:""},
+  {urutan:6, semester:"Genap", judul:"Forum Komunikasi dan Aspirasi Mahasiswa Genap", singkat:"FORKAM GENAP", ketua:"Olivia", wakil:"Paulus", sekretaris:"Angmud", bendahara:"Josephine", spv:"Cathrine", tanggal:"Akhir Mei", deskripsi:""},
+  {urutan:7, semester:"Genap", judul:"ADHOC", singkat:"ADHOC", ketua:"Gisella Aureliu", wakil:"Windriew Aeron Siaury", sekretaris:"Rio", bendahara:"Angmud", spv:"Delvyn", tanggal:"Akhir Mei", deskripsi:""},
+  {urutan:8, semester:"Genap", judul:"Studi Banding", singkat:"STUBAN", ketua:"Sherly Tamara", wakil:"Meisa Putri Nadira", sekretaris:"Yael Rehuellah", bendahara:"Nicholas Rangga Wicaksono", spv:"Jonathan & Nicholas", tanggal:"Menyusul (menyesuaikan dari kampus)", deskripsi:""},
+  {urutan:9, semester:"Genap", judul:"Forum Lembaga Mahasiswa", singkat:"FORLEMA", ketua:"Jessica Jeslyn Sutanto", wakil:"Richard Harris Yuwono", sekretaris:"Marvel Timothy Djajadi", bendahara:"Elisya Nyoman", spv:"Davina", tanggal:"Akhir Juli", deskripsi:""}
 ];
 const PANITIA = [["ketua","Ketua Pelaksana"],["wakil","Wakil Ketua Pelaksana"],["sekretaris","Sekretaris"],["bendahara","Bendahara"],["spv","SPV"]];
 

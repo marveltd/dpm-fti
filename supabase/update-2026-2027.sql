@@ -58,12 +58,12 @@ insert into public.pengurus (grup, urutan, jabatan, nama) values
 -- ---------- PROGRAM KERJA ----------
 delete from public.proker;
 insert into public.proker (urutan, semester, judul, singkat, ketua, wakil, sekretaris, bendahara, spv, tanggal, deskripsi) values
-  (1,'Ganjil','Rapat Kerja Mahasiswa','RAKERMA','Delvyn','Alexander','Gisella','Sherly','Cathrine','16 – 18 September',''),
-  (2,'Ganjil','FTI Open House','FTI OH','Josephine','Filbert','','','Nicholas','Setelah UTS (13+ Oktober)',''),
-  (3,'Ganjil','Forum Komunikasi dan Aspirasi Mahasiswa Ganjil','FORKAM GANJIL','Rangga','Elysia','','','Jonathan','23 – 27 November',''),
-  (4,'Ganjil','Legislative Training','LT','Marvel','Yael','','','Delvyn & Cathrine','Setelah UAS (13 – 20 Desember)',''),
-  (5,'Genap','Proker Angmud (Bakti Sosial)','PROKER ANGMUD','','','','','Davina','',''),
-  (6,'Genap','Forum Komunikasi dan Aspirasi Mahasiswa Genap','FORKAM GENAP','Olivia','Paulus','','','Cathrine','Akhir Mei',''),
-  (7,'Genap','ADHOC','ADHOC','Gisella','Windriew','','','Delvyn','Akhir Mei',''),
-  (8,'Genap','Studi Banding','STUBAN','Sherly','Nadira','','','Jonathan & Nicholas','Menyusul',''),
-  (9,'Genap','Forum Lembaga Mahasiswa','FORLEMA','Jessica','Richard','','','Davina','Akhir Juli','');
+  (1,'Ganjil','Rapat Kerja Mahasiswa','RAKERMA','Delvyn','Alexander','Gisella','Sherly','Cathrine','18 September 2026',''),
+  (2,'Ganjil','FTI Open House','FTI OH','Josephine','Filbert','Olivia','Jovano','Nicholas','Setelah UTS (kemungkinan 17 Oktober)',''),
+  (3,'Ganjil','Forum Komunikasi dan Aspirasi Mahasiswa Ganjil','FORKAM GANJIL','Nicholas Rangga Wicaksono','Elysia Nyoman','Windriew Aeron Siaury','Richard Harris Yuwono','Jonathan','Antara 23 – 27 November 2026',''),
+  (4,'Ganjil','Legislative Training','LT','Marvel Timothy Djajadi','Yael Rehuellah','Jessica Jeslyn Sutanto','Meisa Putri Nadira','Delvyn & Cathrine','Setelah UAS (13 Desember ke atas)',''),
+  (5,'Genap','Proker Angmud (Bakti Sosial)','PROKER ANGMUD','','','','','Davina','Menyusul',''),
+  (6,'Genap','Forum Komunikasi dan Aspirasi Mahasiswa Genap','FORKAM GENAP','Olivia','Paulus','Angmud','Josephine','Cathrine','Akhir Mei',''),
+  (7,'Genap','ADHOC','ADHOC','Gisella Aureliu','Windriew Aeron Siaury','Rio','Angmud','Delvyn','Akhir Mei',''),
+  (8,'Genap','Studi Banding','STUBAN','Sherly Tamara','Meisa Putri Nadira','Yael Rehuellah','Nicholas Rangga Wicaksono','Jonathan & Nicholas','Menyusul (menyesuaikan dari kampus)',''),
+  (9,'Genap','Forum Lembaga Mahasiswa','FORLEMA','Jessica Jeslyn Sutanto','Richard Harris Yuwono','Marvel Timothy Djajadi','Elisya Nyoman','Davina','Akhir Juli','');
