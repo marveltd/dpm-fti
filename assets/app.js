@@ -365,7 +365,6 @@ function renderEditProker(){
         <div class="proker-detail">
           <select data-i="${i}" data-f="semester">${["Ganjil","Genap"].map(s=>`<option ${s===(r.semester||"Ganjil")?'selected':''}>${s}</option>`).join("")}</select>
           <input data-i="${i}" data-f="tanggal" value="${esc(r.tanggal)}" placeholder="Tanggal pelaksanaan">
-          ${PANITIA.map(([f,l]) => `<input data-i="${i}" data-f="${f}" value="${esc(r[f])}" placeholder="${l}">`).join("")}
         </div>
         <textarea data-i="${i}" data-f="deskripsi" placeholder="Deskripsi (opsional)">${esc(r.deskripsi)}</textarea>
       </div>`).join("") +
